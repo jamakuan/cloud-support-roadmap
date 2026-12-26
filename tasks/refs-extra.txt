@@ -1,0 +1,39 @@
+XPRICE|AWS 線上版 · Create and configure an estimate › Create an estimate ／ Configure a service|https://docs.aws.amazon.com/pricing-calculator/latest/userguide/create-configure-estimate.html
+XDELAY|AWS 線上版 · Best practices for AWS Budgets › Understanding the AWS Budgets update frequency ／ Setting budget alerts|https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html
+XSTS|get-caller-identity — AWS CLI 2.44.8 Command Reference › Examples ／ Output|https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html
+XAZ|describe-availability-zones — AWS CLI 2.44.8 Command Reference › Examples ／ Output|https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-availability-zones.html
+XSTATUS|AWS 線上版 · Status checks for Amazon EC2 instances › System status checks ／ Instance status checks ／ Attached EBS status checks|https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+XTERMINATE|AWS 線上版 · Preserve data when an instance is terminated › Default deletion behavior for EBS volumes ／ Check volume persistence settings|https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html
+XTRACK|AWS 線上版 · Amazon EC2 security group connection tracking › Untracked connections ／ Automatically tracked connections|https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html
+XSIZE|AWS 線上版 · Subnet CIDR blocks › Subnet sizing for IPv4|https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
+XLONGEST|AWS 線上版 · How route priority works › Longest prefix match|https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html
+XDELETE|AWS 線上版 · Deleting object versions from a versioning-enabled bucket › Delete request use cases ／ To delete object versions|https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html
+XEMPTY|AWS 線上版 · Emptying a general purpose bucket › 首兩段（versions、delete markers）|https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html
+XATTACH|AWS 線上版 · Attach an Amazon EBS volume to an Amazon EC2 instance › 同 AZ 限制、Attach volume 操作段|https://docs.aws.amazon.com/ebs/latest/userguide/ebs-attaching-volume.html
+XDETACH|AWS 線上版 · Detach an Amazon EBS volume from an Amazon EC2 instance › Unmount and detach a volume|https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
+XWEIGHT|AWS 線上版 · Weighted routing › Health checks and weighted routing|https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html
+XALIAS|AWS 線上版 · Choosing between alias and non-alias records › Comparison of alias and CNAME records|https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html
+XPATHRULE|AWS 線上版 · Condition types for listener rules › Path conditions|https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html
+XREFRESH|AWS 線上版 · Undo changes with a manual or auto rollback › Manually start a rollback ／ Start an instance refresh with auto rollback|https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html
+XKEEP|AWS 線上版 · Backup retention period › 首兩段（建立預設值、保留天數範圍）|https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html
+XRDSNET|AWS 線上版 · Working with a DB instance in a VPC › Working with DB subnet groups|https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html
+XBLOCK|AWS 線上版 · Blocking public access to your Amazon S3 storage › Block public access settings|https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+XNATPRICE|AWS 線上版 · Amazon VPC pricing › NAT Gateway-hour、1 GB 計價範例及 Regional NAT Gateway Pricing|https://aws.amazon.com/vpc/pricing/
+XDIG|Manual Pages — BIND 9 9.20.32 documentation › dig - DNS lookup utility ／ Query Options|https://bind9.readthedocs.io/en/stable/manpages.html#dig-dns-lookup-utility
+XSEC|AWS 線上版 · Content Domain 1: Design Secure Architectures › Task 1.1–1.3，分辨資源存取、工作負載與資料控制|https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html
+XREL|AWS 線上版 · Content Domain 2: Design Resilient Architectures › Task 2.1–2.2，解釋解耦、可用性與容錯的選擇|https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html
+XPERF|AWS 線上版 · Content Domain 3: Design High-Performing Architectures › Task 3.1–3.5，從儲存、運算、資料庫、網路與資料轉換定位瓶頸|https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html
+XCOST|AWS 線上版 · Content Domain 4: Design Cost-Optimized Architectures › Task 4.1–4.4，逐項估算儲存、運算、資料庫與網路成本|https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html
+XALARM|AWS 線上版 · Configuring how CloudWatch alarms treat missing data › How alarm state is evaluated when data is missing，推演缺值時的狀態|https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html
+XTRAIL|AWS 線上版 · Viewing recent management events with the console › Filtering CloudTrail events、Viewing details for an event，比對管理事件與操作者|https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-console.html
+XSNAP|AWS 線上版 · Create a snapshot of an EBS volume › Snapshots → Create snapshot，核對來源 Volume|https://docs.aws.amazon.com/ebs/latest/userguide/ebs-create-snapshot.html
+XEBS|AWS 線上版 · Replace an Amazon EBS volume using a snapshot › Create a volume from the snapshot 段，核對同一可用區與新磁碟 ID|https://docs.aws.amazon.com/ebs/latest/userguide/ebs-restoring-volume.html
+XCW|AWS 線上版 · Graph a metric › Creating a graph、Updating a graph，保存同一指標調整前後的圖|https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph_a_metric.html
+XSQS|AWS 線上版 · Amazon SQS visibility timeout › Handling failures、Changing and terminating visibility timeout，解釋訊息再次可見的時機|https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+XDDB|AWS 線上版 · Core components of Amazon DynamoDB › Primary key、Secondary indexes，說明讀取模式與索引選擇|https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
+XSSM|AWS 線上版 · Start a session › Starting a session (AWS CLI)，比對主控台與 CLI 的連線方式|https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html
+XFLOW|AWS 線上版 · Flow log record examples › Accepted and rejected traffic、Security group and network ACL rules，辨識流向與處置結果|https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html
+XS3VER|AWS 線上版 · Retrieving object versions from a versioning-enabled bucket › GET versionId 段，比對最新版本與指定版本的內容|https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html
+XPOLICY|AWS 線上版 · IAM policy testing with the IAM policy simulator › Policy simulator modes、How condition key evaluation works in the IAM policy simulator，核對條件與模擬限制|https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html
+XACL|AWS 線上版 · Custom network ACLs for your VPC › Ephemeral ports，檢查無狀態規則的回程連接埠|https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html
+XRDSBACK|AWS 線上版 · Introduction to backups › Backup storage、Free backup storage allowance，還原演練後查核備份儲存費|https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html

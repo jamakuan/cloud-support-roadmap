@@ -1,0 +1,58 @@
+vm|Ubuntu OS latest · Install Ubuntu Server › System requirements ／ Download the server ISO ／ Using the installer（虛擬化平台待確認）|https://ubuntu.com/os/docs/latest/tutorial/install-ubuntu/install-ubuntu-server/
+ssh|Ubuntu Server 線上版 · OpenSSH server › Install OpenSSH ／ Configure OpenSSH ／ SSH keys|https://documentation.ubuntu.com/server/how-to/security/openssh-server/
+flow|GitHub Docs 線上版 · GitHub flow › Create a branch ／ Make changes ／ Create a pull request|https://docs.github.com/en/get-started/using-github/github-flow
+find|Ubuntu 24.04 LTS · find(1) › GLOBAL OPTIONS ／ TESTS ／ ACTIONS|https://manpages.ubuntu.com/manpages/noble/en/man1/find.1.html
+bash|Ubuntu 24.04 LTS · bash(1) › Pipelines ／ QUOTING ／ Positional Parameters ／ REDIRECTION ／ Compound Commands ／ trap|https://manpages.ubuntu.com/manpages/noble/en/man1/bash.1.html
+chmod|Ubuntu 24.04 LTS · chmod(1) › DESCRIPTION ／ SETUID AND SETGID BITS|https://manpages.ubuntu.com/manpages/noble/en/man1/chmod.1.html
+ctl|Ubuntu 24.04 LTS · systemctl(1) › Unit Commands ／ Unit File Commands|https://manpages.ubuntu.com/manpages/noble/en/man1/systemctl.1.html
+users|Ubuntu Server 線上版 · User management › Add a user ／ Add or delete a group ／ Add a user to a group|https://documentation.ubuntu.com/server/how-to/security/user-management/
+sort|Ubuntu 24.04 LTS · sort(1) › DESCRIPTION · --key ／ --numeric-sort ／ --reverse|https://manpages.ubuntu.com/manpages/noble/en/man1/sort.1.html
+apt|Ubuntu Server 線上版 · Install and manage packages › Update the package index ／ Install a package ／ Remove a package ／ dpkg|https://documentation.ubuntu.com/server/how-to/software/package-management/
+ps|Ubuntu 24.04 LTS · ps(1) › EXAMPLES ／ OUTPUT FORMAT CONTROL ／ PROCESS STATE CODES|https://manpages.ubuntu.com/manpages/noble/en/man1/ps.1.html
+kill|Ubuntu 24.04 LTS · kill(1) › DESCRIPTION ／ OPTIONS ／ EXAMPLES|https://manpages.ubuntu.com/manpages/noble/en/man1/kill.1.html
+unit|Ubuntu 24.04 LTS · systemd.service(5) › OPTIONS · Type= ／ ExecStartPre= ／ Restart= ／ RemainAfterExit=|https://manpages.ubuntu.com/manpages/noble/en/man5/systemd.service.5.html
+log|Ubuntu 24.04 LTS · journalctl(1) › FILTERING OPTIONS ／ OUTPUT OPTIONS|https://manpages.ubuntu.com/manpages/noble/en/man1/journalctl.1.html
+timer|Ubuntu 24.04 LTS · systemd.timer(5) › OPTIONS · OnActiveSec= ／ OnUnitActiveSec= ／ AccuracySec=|https://manpages.ubuntu.com/manpages/noble/en/man5/systemd.timer.5.html
+du|Ubuntu 24.04 LTS · du(1) › DESCRIPTION · --apparent-size ／ --max-depth ／ --inodes|https://manpages.ubuntu.com/manpages/noble/en/man1/du.1.html
+mnt|Ubuntu 24.04 LTS · mount(8) › Indicating the device and filesystem ／ FILESYSTEM-INDEPENDENT MOUNT OPTIONS|https://manpages.ubuntu.com/manpages/noble/en/man8/mount.8.html
+tar|Ubuntu 24.04 LTS · tar(1) › Operation mode ／ Local file selection|https://manpages.ubuntu.com/manpages/noble/en/man1/tar.1.html
+cidr|Python 3.12 · ipaddress HOWTO › Defining Networks ／ Inspecting Address/Network/Interface Objects ／ Comparisons|https://docs.python.org/3.12/howto/ipaddress.html
+ipaddr|Ubuntu 24.04 LTS · ip-address(8) › ip address add ／ ip address delete ／ ip address show|https://manpages.ubuntu.com/manpages/noble/en/man8/ip-address.8.html
+route|Ubuntu 24.04 LTS · ip-route(8) › DESCRIPTION · blackhole ／ ip route get ／ EXAMPLES|https://manpages.ubuntu.com/manpages/noble/en/man8/ip-route.8.html
+ss|Ubuntu 24.04 LTS · ss(8) › OPTIONS ／ STATE-FILTER ／ USAGE EXAMPLES|https://manpages.ubuntu.com/manpages/noble/en/man8/ss.8.html
+dns|Ubuntu 24.04 LTS · dig(1) › SIMPLE USAGE ／ QUERY OPTIONS|https://manpages.ubuntu.com/manpages/noble/en/man1/dig.1.html
+ip|Ubuntu Server 線上版 · Configuring networks › Name resolution · Static hostnames ／ Name Service Switch (NSS) configuration|https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/
+curl|curl 8.25.0 · Options › --head ／ --fail ／ --write-out ／ --max-time ／ Exit codes|https://curl.se/docs/manpage.html
+tls|OpenSSL 3.0 · openssl-s_client › OPTIONS · -servername ／ -showcerts ／ -verify_hostname ／ -verify_return_error|https://docs.openssl.org/3.0/man1/openssl-s_client/
+ufw|Ubuntu Server 線上版 · Firewall › Allow access from specific hosts ／ The --dry-run option ／ Check the status|https://documentation.ubuntu.com/server/how-to/security/firewalls/
+dump|Ubuntu 24.04 LTS · tcpdump(8) › OPTIONS · -i -c -w -r ／ EXAMPLES ／ OUTPUT FORMAT|https://manpages.ubuntu.com/manpages/noble/en/man8/tcpdump.8.html
+ng|NGINX 線上版 · Beginner’s Guide › Starting, Stopping, and Reloading Configuration ／ Serving Static Content|https://nginx.org/en/docs/beginners_guide.html
+proxy|NGINX 線上版 · ngx_http_proxy_module › Directives · proxy_pass ／ proxy_set_header|https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+git|Pro Git 第 2 版 §3.2 Basic Branching ／ Basic Merging ／ Basic Merge Conflicts|https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
+py|Python 3.12 Tutorial §4.1 if ／ §4.2 for ／ §4.4 break and continue ／ §4.8 Defining Functions|https://docs.python.org/3.12/tutorial/controlflow.html
+io|Python 3.12 Tutorial §7.1.1 Formatted String Literals ／ §7.2.1 Methods of File Objects ／ §7.2.2 Saving structured data with json|https://docs.python.org/3.12/tutorial/inputoutput.html
+err|Python 3.12 Tutorial §8.3 Handling Exceptions ／ §8.4 Raising Exceptions ／ §8.5 Exception Chaining ／ §8.7 Defining Clean-up Actions|https://docs.python.org/3.12/tutorial/errors.html
+arg|Python 3.12 · argparse › ArgumentParser objects ／ The add_argument() method|https://docs.python.org/3.12/library/argparse.html
+api|Python 3.12 · urllib.request › urlopen (timeout) ／ Request Objects|https://docs.python.org/3.12/library/urllib.request.html
+test|Python 3.12 · unittest › Basic example ／ Test Discovery ／ Distinguishing test iterations using subtests ／ Test cases|https://docs.python.org/3.12/library/unittest.html
+cli|AWS CLI latest · Filtering output in the AWS CLI › Server-side filtering ／ Client-side filtering · Flattening results ／ Adding labels to identifier values|https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html
+boto|Boto3 1.45.8 · Paginators › Creating paginators ／ Customizing page iterators ／ Filtering results with JMESPath|https://boto3.amazonaws.com/v1/documentation/api/latest/guide/paginators.html
+stub|botocore 1.45.8 · Stubber Reference › botocore.stub · add_response ／ add_client_error ／ assert_no_pending_responses|https://botocore.amazonaws.com/v1/documentation/api/latest/reference/stubber.html
+run|Docker Docs 線上版 · Running containers › Image digests ／ Foreground and background ／ Container identification ／ Exit status|https://docs.docker.com/engine/containers/run/
+build|Docker Docs 線上版 · Dockerfile reference › FROM ／ COPY ／ CMD ／ USER ／ WORKDIR|https://docs.docker.com/reference/dockerfile/
+net|Docker Docs 線上版 · Bridge network driver › Manage a user-defined bridge ／ Connect a container to a user-defined bridge ／ Disconnect a container from a user-defined bridge|https://docs.docker.com/engine/network/drivers/bridge/
+vol|Docker Docs 線上版 · Volumes › Create and manage volumes ／ Start a container with a volume ／ Use a read-only volume|https://docs.docker.com/engine/storage/volumes/
+compose|Docker Docs 線上版 · Docker Compose Quickstart › Steps 1–3（含 Fix the startup race with health checks）、5 Persist data with named volumes、7 Inspect and debug your running stack|https://docs.docker.com/compose/gettingstarted/
+clone|GitHub Docs 線上版 · Cloning a repository › Cloning a repository|https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository
+push|GitHub Docs 線上版 · Pushing commits to a remote repository › About git push|https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository
+ua|Ubuntu 24.04 LTS · useradd(8) › DESCRIPTION ／ OPTIONS|https://manpages.ubuntu.com/manpages/noble/en/man8/useradd.8.html
+own|Ubuntu 24.04 LTS · chown(1) › DESCRIPTION ／ EXAMPLES|https://manpages.ubuntu.com/manpages/noble/en/man1/chown.1.html
+cp|Ubuntu 24.04 LTS · cp(1) › SYNOPSIS ／ DESCRIPTION|https://manpages.ubuntu.com/manpages/noble/en/man1/cp.1.html
+mv|Ubuntu 24.04 LTS · mv(1) › SYNOPSIS ／ DESCRIPTION|https://manpages.ubuntu.com/manpages/noble/en/man1/mv.1.html
+grep|Ubuntu 24.04 LTS · grep(1) › Matching Control ／ REGULAR EXPRESSIONS|https://manpages.ubuntu.com/manpages/noble/en/man1/grep.1.html
+wc|Ubuntu 24.04 LTS · wc(1) › DESCRIPTION · --lines|https://manpages.ubuntu.com/manpages/noble/en/man1/wc.1.html
+sub|Python 3.12 · ipaddress › Network objects · hosts() ／ subnets()|https://docs.python.org/3.12/library/ipaddress.html
+get|Ubuntu 24.04 LTS · getent(1) › DESCRIPTION · hosts ／ EXIT STATUS|https://manpages.ubuntu.com/manpages/noble/en/man1/getent.1.html
+http|Python 3.12 · http.server › Command-line interface · --bind ／ Security considerations|https://docs.python.org/3.12/library/http.server.html
+retry|RFC 9110 §9.2.2 Idempotent Methods ／ §10.2.3 Retry-After ／ §15.6.4 503 Service Unavailable|https://www.rfc-editor.org/rfc/rfc9110.html
+docker|Docker Docs 線上版 · docker image build › Description ／ Options|https://docs.docker.com/reference/cli/docker/image/build/

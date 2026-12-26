@@ -1,0 +1,8 @@
+PROFILE|GitHub Docs 線上版 · Using your GitHub profile to enhance your resume › Steps 1–5 / Write a helpful README|https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume
+TRIAGE|Google SRE 線上版 ch.12 Effective Troubleshooting › Problem Report / Triage / Diagnose / Test and Treat|https://sre.google/sre-book/effective-troubleshooting/
+INC|Google SRE 線上版 ch.14 Managing Incidents › Live Incident State Document / Clear, Live Handoff / When to Declare an Incident|https://sre.google/sre-book/managing-incidents/
+POST|Google SRE 線上版 ch.15 Postmortem Culture › Google’s Postmortem Philosophy / Collaborate and Share Knowledge|https://sre.google/sre-book/postmortem-culture/
+CV|UK National Careers Service 線上版 · How to write a CV › Sections for your CV / Work history / Skills|https://nationalcareers.service.gov.uk/careers-advice/cv-sections
+STAR|UK National Careers Service 線上版 · The STAR method › How to use STAR / Example 3 - problem solving|https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method
+APPLY|UK National Careers Service 線上版 · Application form advice › Skills and experience questions / Before you submit your application / After you submit your application|https://nationalcareers.service.gov.uk/careers-advice/application-forms
+INTERVIEW|UK National Careers Service 線上版 · Interview tips › Prepare for the interview / Practise your answers / After the interview|https://nationalcareers.service.gov.uk/careers-advice/interview-advice
