@@ -13,3 +13,13 @@
 - [儀表板設定與 Issues](PROJECTS.md) · [交接紀錄](HANDOFF.md)
 
 每次學習：確認目標 → 實作 → 故障排查 → 獨立驗收 → 留存證據 → 更新進度。AI 提供提示，不代替人工驗證。禁止提交公司資料、帳密及金鑰。
+
+## CloudPath 網頁
+
+[網站原始檔](docs/index.html) · [GitHub Pages 設定](https://github.com/jamakuan/cloud-support-roadmap/settings/pages)
+
+在 Pages 選 Deploy from a branch → `roadmap-540h` → `/docs` → Save。合併後可改用 `main` 的 `/docs`。私人儲存庫須有支援 Pages 的方案，網站可能公開。首次啟用請確認可見範圍。目前整合啟用 Pages 回傳 HTTP 403。
+
+進度與筆記只存於瀏覽器，可從「進度管理」匯出及匯入 JSON。正式驗收仍記在 PROGRESS 與 labs。請勿把個人備份放入 docs。
+
+更新任務或市場資料後執行 `python3 scripts/build_web.py`，再以 `python3 scripts/build_web.py --check` 驗證。預覽可用 `python3 -m http.server 8192 --directory docs`。

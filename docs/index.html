@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234%22%20height%3D%2234%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m2%2024%2016-9%2016%209-16%209z%22%20fill%3D%22%2383aeff%22/%3E%3Cpath%20d%3D%22m2%2018%2016-9%2016%209-16%209z%22%20fill%3D%22%23487ffa%22%20stroke%3D%22white%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22m2%2012%2016-9%2016%209-16%209z%22%20fill%3D%22%232157df%22%20stroke%3D%22white%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22m11%2012%207-4%207%204%22%20stroke%3D%22white%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
+<title>CloudPath · 轉職地圖</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="market.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#roadmap"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m2 24 16-9 16 9-16 9z" fill="#83aeff"/><path d="m2 18 16-9 16 9-16 9z" fill="#487ffa" stroke="white" stroke-width="1.4"/><path d="m2 12 16-9 16 9-16 9z" fill="#2157df" stroke="white" stroke-width="1.4"/><path d="m11 12 7-4 7 4" stroke="white" stroke-width="2"/></svg>CloudPath</a>
+<nav><a href="#roadmap" data-icon="map">轉職地圖</a><a href="#market" data-icon="chart">求職市場</a></nav>
+<div class="tools"><details id="backup"><summary data-icon="sync">進度管理</summary><div class="menu"><small>僅儲存於此瀏覽器</small><button id="saveFile" data-icon="down">匯出進度</button><button id="loadFile" data-icon="up">匯入進度</button></div></details><input type="file" accept=".json" id="file" hidden>
+<a class="repo" href="https://github.com/jamakuan/cloud-support-roadmap" aria-label="GitHub 儲存庫" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg></a></div>
+</div></header>
+<main class="wrap">
+<section id="roadmap">
+<div class="hero">
+<svg id="terrain" viewBox="0 0 760 210" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="intro"><h1>Cloud Support 轉職地圖</h1>
+<div class="metrics"><span>已通過 <b id="count">0</b> / 540 項</span><i></i><span>已投入 <b id="spent">0</b> 小時</span></div>
+<div class="progress"><progress id="bar" max="540" value="0" aria-label="通過進度"></progress><strong id="percent">0%</strong></div>
+<button id="next"></button></div>
+</div>
+<div class="workspace">
+<aside class="panel"><h2>學習階段</h2><div id="stages"></div></aside>
+<section class="panel listing">
+<div class="toolbar"><h2>任務清單 <span id="results"></span></h2>
+<label class="search" data-icon="search"><input id="query" placeholder="搜尋任務、技能…" type="search" aria-label="搜尋任務、技能"></label>
+<label class="filter" data-icon="filter"><select id="status" aria-label="依狀態篩選"></select></label></div>
+<table class="tasks"><thead><tr><th>ID</th><th>技能主題</th><th>最低實作</th><th>狀態</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<div id="empty" hidden>找不到符合的任務 <button id="reset">清除篩選</button></div>
+<footer id="pager"></footer>
+</section></div>
+</section>
+<section id="market" class="market" hidden></section>
+</main>
+<dialog id="drawer"><form id="editor">
+<div class="dialogTop"><span id="taskCode"></span><button type="button" aria-label="關閉" data-icon="close" id="closeDrawer"></button></div>
+<h2 id="taskName"></h2><div id="detail"></div>
+<div class="inputs"><label>任務狀態<select id="state"></select></label><label>實際分鐘<input id="minutes" type="number" min="0" step="1" max="999999" required></label></div>
+<label>驗收證據與筆記<textarea id="note" maxlength="5000" rows="3" placeholder="實作紀錄連結、缺口或下一步"></textarea></label>
+<div class="actions"><small>僅儲存於此瀏覽器</small><button class="primary">儲存進度</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="market.js"></script>
+<script src="app.js"></script>
+</body></html>
