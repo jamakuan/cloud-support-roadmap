@@ -1,0 +1,90 @@
+.activity {
+  margin-top: 22px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: minmax(185px, .7fr) minmax(346px, 1.6fr) minmax(280px, 1fr);
+  gap: 26px;
+  --day-size: 21px;
+}
+.activityOverview, .activityLog {display:flex;flex-direction:column;min-width:0}
+.activityOverview {border-right:1px solid var(--line);padding-right:24px}
+.activityOverview dl {display:grid;flex:1;margin:12px 0 0}
+.activityOverview dl div, .activityCaption, .activityKey, .activityEntry {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.activityOverview dl div+div {border-top:1px solid #edf1f6}
+.activityOverview dt {color:var(--muted)}
+.activityOverview dd {margin:0;font-size:13px;color:var(--muted)}
+.activityOverview b {font-size:23px;font-weight:650;letter-spacing:-.6px;color:var(--ink)}
+.activityOverview dl div:first-child b {color:var(--blue)}
+.activityCaption {min-height:28px}
+.activityCaption strong {font-size:15px}
+.activityCaption span, .activityKey {font-size:12px;color:var(--muted)}
+.activityChart {min-width:0}
+.activityGrid {
+  display:grid;
+  grid-template-columns:16px repeat(16,minmax(0,1fr));
+  grid-template-rows:18px repeat(7,var(--day-size));
+  gap:4px;
+  margin:8px 0 12px;
+  color:var(--muted);
+  font-size:12px;
+  align-items:center;
+}
+.activityGrid span {white-space:nowrap;text-align:center}
+.activityGrid .activityMonth {justify-self:end}
+.activityDay, .activityScale i {border-radius:4px;background:var(--cell);box-shadow:inset 0 0 0 1px #16438c0a}
+.activityDay {height:100%}
+.activity [data-level="0"] {--cell:#edf2f8}
+.activity [data-level="1"] {--cell:#c4ddff}
+.activity [data-level="2"] {--cell:#83b6ff}
+.activity [data-level="3"] {--cell:#4485ed}
+.activity [data-level="4"] {--cell:#1e50bd}
+.activityDay:hover {box-shadow:inset 0 0 0 1px #6b90d4}
+.activityDay[aria-pressed=true] {outline:2px solid var(--blue);outline-offset:1px}
+.activityDay:focus-visible {outline:2px solid var(--ink);outline-offset:1px}
+.activityScale {display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.activityScale i {width:11px;height:11px;border-radius:3px}
+.activityScale i+i {margin-left:3px}
+.activityKey {flex-wrap:wrap}
+.activityLog {border-left:1px solid var(--line);padding-left:24px}
+#activityDate {border:0;padding:0;background:transparent;font-size:16px;font-weight:650;min-width:0}
+.activityReset {font-size:13px;color:var(--blue)}
+.activityReset:disabled {color:var(--muted)}
+#activityDetails {margin:12px 0;flex:1 0 auto;max-height:156px;overflow:auto}
+#activityDetails strong {display:block;color:var(--muted);font-weight:500;font-size:13px;margin-bottom:6px}
+#activityDetails strong:only-child {
+  display:grid;place-items:center;border:1px dashed #d9e3f2;border-radius:10px;
+  min-height:84px;height:100%;background:#f8faff;margin:0;
+}
+.activityEntry {width:100%;text-align:left;padding:8px 0;font-size:13px}
+.activityEntry+.activityEntry {border-top:1px solid var(--line)}
+.activityEntry span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.activityEntry b {flex:none;font-weight:550;color:var(--blue)}
+.activityEntry:hover {color:var(--blue)}
+.activityControls {display:flex;align-items:center;gap:8px;margin-top:auto}
+.activityControls select {flex:1;min-width:0;border:1px solid #dbe2ec;border-radius:8px;background:white;padding:8px}
+#activityAdd {font-weight:600;border-radius:8px;background:#eaf1ff;color:var(--blue);padding:9px 12px;white-space:nowrap}
+#activityAdd:hover {background:#dceaff}
+@media(max-width:1030px) {
+  .activity {grid-template-columns:minmax(346px,1.4fr) minmax(275px,1fr);gap:18px}
+  .activityOverview {grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:26px;border:0;padding:0}
+  .activityOverview dl {grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+  .activityOverview dl div {justify-content:center}
+  .activityOverview dl div+div {border-top:0;border-left:1px solid var(--line)}
+  .activityLog {padding-left:18px}
+}
+@media(max-width:760px) {
+  .activity {grid-template-columns:minmax(0,1fr);margin-top:16px;padding:16px;gap:16px;--day-size:clamp(15px,4.3vw,24px)}
+  .activityOverview {display:block}
+  .activityOverview dl {margin-top:14px}
+  .activityOverview dl div {display:block;text-align:center}
+  .activityOverview dt {font-size:13px}
+  .activityOverview b {font-size:clamp(17px,5vw,22px);overflow-wrap:anywhere}
+  .activityGrid {gap:3px;font-size:11px}
+  .activityDay {border-radius:3px}
+  .activityLog {border-left:0;border-top:1px solid var(--line);padding:12px 0 0}
+  #activityDetails {margin:8px 0 12px}
+  #activityDetails strong:only-child {min-height:44px}
+  .activityControls select {font-size:16px}
+}

@@ -80,12 +80,28 @@ function validateSteps(steps,task,minutes){
  }
  if(stepMinutes(steps)>minutes)throw Error();
 }
+const taipeiDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+const sumDays=days=>Object.values(days).reduce((sum,n)=>sum+n,0);
+function validDay(day){
+ const d=new Date(day+'T00:00:00Z');
+ return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(day)&&day>='0001-01-01'&&
+  Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===day;
+}
+function validateDays(days,total){
+ if(!days||typeof days!=='object'||Array.isArray(days))throw Error();
+ const today=taipeiDay();
+ for(const [date,n] of Object.entries(days)){
+  if(!validDay(date)||date>today||!validMinutes(n)||!n)throw Error();
+ }
+ if(sumDays(days)>total)throw Error();
+}
 function validate(obj,path){
  if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();
  for(const [id,v] of Object.entries(obj)){
   if(path===paths.career && v.estimate!==undefined &&
      (!Number.isFinite(v.estimate)||v.estimate<0||v.estimate>9999||Number(v.estimate.toFixed(2))!==v.estimate))throw Error();
   if(!path.map.has(id)||!states.includes(v.state)||!validMinutes(v.minutes)||typeof v.note!=='string'||v.note.length>5000||(v.state==='通過'&&!v.note.trim()))throw Error();
+  if(v.daily!==undefined)validateDays(v.daily,v.minutes);
   if(v.stepProgress!==undefined)validateSteps(v.stepProgress,path.map.get(id),v.minutes);
  }
  return obj;
@@ -151,6 +167,7 @@ for(const s of ['全部狀態',...states])$('status').add(new Option(s,s==='全�
 states.forEach(s=>$('state').add(new Option(s,s)));
 const statusOf=t=>progress[t.id]?.state||states[0];
 function render(){
+ window.renderActivity($('activity'),tasks,progress,openTask);
  if(isCareer())renderProject();
  const passed=tasks.filter(t=>statusOf(t)==='通過');
  $('count').textContent=$('bar').value=passed.length;
@@ -221,19 +238,72 @@ function readSteps(){
  }
  return steps;
 }
-function updateTime(){
- $('minutes').setCustomValidity('');
- if(!isCareer())return;
- const steps=readSteps();
- const subtotal=stepMinutes(steps);
- const total=subtotal+Number($('minutes').value);
- $('taskStepCount').textContent=stepsDone(steps);
- $('stepMinutesTotal').textContent=subtotal;
- $('taskMinutes').textContent=total;
- if(total>999999)$('minutes').setCustomValidity('本任務的步驟與其他分鐘合計不可超過 999999 分鐘');
+// Dates and steps are separate breakdowns of the same total.
+let dayDraft, baseTotal, baseDay;
+function resetDayBase(){
+ baseTotal=formTotal();
+ baseDay=dayDraft[$('logDate').value]||0;
 }
+const canLog=date=>validDay(date)&&date<=taipeiDay();
+function formTotal(){
+ return Number($('minutes').value)+(isCareer()?stepMinutes(readSteps()):0);
+}
+function updateTime(){
+ const date=$('logDate').value;
+ const total=formTotal();
+ if(canLog(date)&&Number.isInteger(total)&&$('logMode').value==='add'){
+  $('logMinutes').value=Math.max(0,baseDay+total-baseTotal);
+ }
+
+ refreshDaily();
+}
+function refreshDaily(){
+ const date=$('logDate').value, total=formTotal();
+ const value=Number($('logMinutes').value);
+ if(canLog(date)&&validMinutes(value)){
+  if(value)dayDraft[date]=value;
+  else delete dayDraft[date];
+ }
+ const spare=total-sumDays(dayDraft);
+ const steps=isCareer()?readSteps():{};
+ if(isCareer()){
+  $('taskStepCount').textContent=stepsDone(steps);
+  $('stepMinutesTotal').textContent=stepMinutes(steps);
+  $('taskMinutes').textContent=total;
+ }
+ const error=total>999999?'本任務合計不可超過 999999 分鐘':
+   spare<0?'日期合計超出任務總數 '+(-spare)+' 分鐘，請調整日期分配或增加總分鐘。':'';
+ $('minutes').setCustomValidity(total>999999?error:'');
+ $('logMinutes').setCustomValidity(spare<0?error:'');
+ $('logHint').classList.toggle('error',!!error);
+ $('logHint').textContent=error||'任務共 '+total+' 分鐘，未分配 '+spare+' 分鐘。'+
+  ($('logMode').value==='assign'?'填入該日應有的累計時間。':'修改當日分鐘會同步調整下方非步驟時間。');
+}
+$('logDate').onchange=()=>{
+ $('logMinutes').disabled=!canLog($('logDate').value);
+ resetDayBase();
+ $('logMinutes').value=baseDay;
+ refreshDaily();
+};
+$('logMode').onchange=()=>{resetDayBase();refreshDaily()};
+$('logMinutes').oninput=()=>{
+ const date=$('logDate').value, value=Number($('logMinutes').value);
+ if(!canLog(date)||!validMinutes(value))return;
+ if($('logMode').value==='add'){
+  const other=Number($('minutes').value)+value-(dayDraft[date]||0);
+  if(other<0){
+   $('logMinutes').setCustomValidity('請先調低對應步驟分鐘，或改用分配既有時間。');
+   $('logHint').textContent=$('logMinutes').validationMessage;
+   $('logHint').classList.add('error');
+   return;
+  }
+  $('minutes').value=other;
+ }
+ refreshDaily();
+ resetDayBase();
+};
 $('detail').oninput=$('minutes').oninput=updateTime;
-function openTask(t){
+function openTask(t,date=taipeiDay()){
  current=t.id;
  const index=stages.findIndex(s=>s.id===t.stage);
  $('taskCode').textContent=t.id+'  /  '+stages[index].name+(isCareer()?'':'  ·  預估 1 小時');
@@ -249,7 +319,14 @@ function openTask(t){
  $('state').value=statusOf(t);
  // v1 stores the task total, including every recorded step exactly once.
  $('minutes').value=(progress[t.id]?.minutes??0)-stepMinutes(progress[t.id]?.stepProgress);
- updateTime();
+ dayDraft={...progress[t.id]?.daily};
+ $('logDate').max=taipeiDay();
+ $('logDate').value=date;
+ $('logMode').value='add';
+ $('logMinutes').value=dayDraft[date]||0;
+ $('logMinutes').disabled=false;
+ resetDayBase();
+ refreshDaily();
  $('note').value=progress[t.id]?.note||'';
  $('drawer').showModal();
  $('drawer').scrollTop=0;
@@ -263,6 +340,11 @@ $('editor').onsubmit=e=>{
   if(Object.keys(steps).length)item.stepProgress=steps;
   item.minutes+=stepMinutes(steps);
   if(!validMinutes(item.minutes)){updateTime();$('minutes').reportValidity();return}
+ }
+ if(Object.keys(dayDraft).length){
+  try{validateDays(dayDraft,item.minutes)}
+  catch{notify('請檢查日期與分配分鐘');return}
+  item.daily={...dayDraft};
  }
  if(item.state==='通過'&&!item.note){$('note').setCustomValidity('請留下人工驗收證據');$('note').reportValidity();return}
  if(persist({...progress,[current]:item}))$('drawer').close();
