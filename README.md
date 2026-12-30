@@ -22,6 +22,12 @@
 
 在「AI 求職」頁匯出 JSON 可備份主作品、預估、狀態、實際分鐘和筆記。換裝置後回到同一分頁匯入，會取代該路線的本機資料。兩條路線分開備份，沒有跨裝置自動同步。
 
+## 後端同步提案
+
+[架構與部署分期](backend/README.md) · [資料表、API 與舊版備份遷移](backend/contract.md)
+
+現有 Pages 仍只在瀏覽器保存進度。提案中的登入、雙裝置同步與衝突處理尚未實作。
+
 ## CloudPath 網頁
 
 [網站原始檔](docs/index.html) · [GitHub Pages 設定](https://github.com/jamakuan/cloud-support-roadmap/settings/pages)
