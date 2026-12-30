@@ -82,13 +82,34 @@ def market():
     return jobs, cases
 
 
+def career():
+    records = roadmap['records']
+    sources = {key: checked(label=f'{label}（細部段落與適用版本待查）', url=url)
+               for key, label, url in records(TASKS / 'career-sources.txt', 3)}
+    stages, tasks, seen = {}, [], set()
+    for key, group, hours, topic, goal, action, proof, refs, reading in records(
+            TASKS / 'career.txt', 9):
+        number, name = group.split(' ', 1)
+        stage = f'S{number}'
+        if (not re.fullmatch(r'AI[0-9]{2,}', key) or key in seen or int(hours) <= 0
+                or stages.setdefault(stage, name) != name):
+            raise ValueError(f'求職任務 ID、階段或時數錯誤 {key}')
+        seen.add(key)
+        task = checked(id=key, stage=stage, topic=topic, goal=goal, action=action,
+                       proof=proof, reading=reading + '（待查）')
+        tasks.append(dict(**task, hours=int(hours), refs=[sources[k] for k in refs.split(',')]))
+    if list(stages) != [f'S{i:02}' for i in range(1, 11)]:
+        raise ValueError('請核對求職路線十階段的順序')
+    return dict(stages=[dict(id=k, name=v) for k, v in stages.items()], tasks=tasks)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     stages, tasks = curriculum()
     jobs, cases = market()
-    data = dict(stages=stages, tasks=tasks, jobs=jobs, cases=cases)
+    data = dict(stages=stages, tasks=tasks, jobs=jobs, cases=cases, career=career())
     content = 'window.DATA=' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf8') != content:
@@ -96,7 +117,8 @@ def main():
     else:
         OUTPUT.parent.mkdir(exist_ok=True)
         OUTPUT.write_text(content, encoding='utf8')
-    print({key: len(value) for key, value in data.items()})
+    print({key: len(value) for key, value in data.items() if key != 'career'},
+          'career tasks:', len(data['career']['tasks']))
 
 
 if __name__ == '__main__':

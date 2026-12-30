@@ -52,10 +52,14 @@ function drawTerrain(){
 }
 drawTerrain();
 
-const {tasks,stages}=window.DATA;
-const taskMap=new Map(tasks.map(t=>[t.id,t]));
+const paths={
+ cloud:{...window.DATA, title:'Cloud Support 轉職地圖', key:'cloud-support-roadmap-v1'},
+ career:{...window.DATA.career, title:'高雄 AI 後端・全端求職', key:'cloudpath-career-v1'}
+};
+const projects=window.CAREER_PROJECTS;
+let active, tasks, stages, taskMap;
+const isCareer=()=>active===paths.career;
 const states=['未開始','進行中','待驗收','通過','需補強'];
-const storageKey='cloud-support-roadmap-v1';
 const pageSize=12;
 let stage='all', page=1, current, progress={}, timer;
 const esc=str=>str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -65,25 +69,73 @@ function notify(text){
  $('toast').hidden=false;
  timer=setTimeout(()=>$('toast').hidden=true,3200);
 }
-function validate(obj){
+function validate(obj,path){
  if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();
  for(const [id,v] of Object.entries(obj)){
-  if(!taskMap.has(id)||!states.includes(v.state)||!Number.isInteger(v.minutes)||v.minutes<0||v.minutes>999999||typeof v.note!=='string'||v.note.length>5000||(v.state==='通過'&&!v.note.trim()))throw Error();
+  if(path===paths.career && v.estimate!==undefined &&
+     (!Number.isFinite(v.estimate)||v.estimate<0||v.estimate>9999||Number(v.estimate.toFixed(2))!==v.estimate))throw Error();
+  if(!path.map.has(id)||!states.includes(v.state)||!Number.isInteger(v.minutes)||v.minutes<0||v.minutes>999999||typeof v.note!=='string'||v.note.length>5000||(v.state==='通過'&&!v.note.trim()))throw Error();
  }
  return obj;
 }
-try{progress=validate(JSON.parse(localStorage.getItem(storageKey)||'{}'))}
-catch{notify('無法讀取本機進度，請匯入備份')}
-function persist(value){
- progress=value;
- try{localStorage.setItem(storageKey,JSON.stringify(progress));notify('已儲存進度')}
+function readCareer(data){
+ const project=projects.find(p=>p.id===data?.project);
+ if(!project)throw Error();
+ return {project,progress:validate(data.progress,paths.career)};
+}
+for(const path of Object.values(paths)){
+ path.map=new Map(path.tasks.map(t=>[t.id,t]));
+ path.progress={};
+ path.project=projects[0];
+ try{
+  const raw=localStorage.getItem(path.key);
+  if(raw===null)continue;
+  const data=JSON.parse(raw);
+  if(path===paths.career)Object.assign(path,readCareer(data));
+  else path.progress=validate(data,path);
+ }catch{path.unreadable=true;notify(path.title+'無法讀取本機進度，請匯入備份')}
+}
+function snapshot(path){
+ return path===paths.career?{project:path.project.id,progress:path.progress}:path.progress;
+}
+function persist(value,project=active.project,replacing=false){
+ if(active.unreadable&&!replacing&&!confirm('無法讀取「'+active.title+'」原有進度。繼續會覆寫原資料，取消可先匯入備份。確定取代？'))return false;
+ active.project=project;
+ active.progress=progress=value;
+ try{localStorage.setItem(active.key,JSON.stringify(snapshot(active)));active.unreadable=false;notify('已儲存進度')}
  catch{notify('無法儲存至瀏覽器，請匯出備份')}
  render();
+ return true;
+}
+function selectPath(path){
+ if(active===path)return;
+ active=path;
+ ({tasks,stages,map:taskMap,progress}=active);
+ $('projectPanel').hidden=!isCareer();
+ $('pathTitle').textContent=active.title;
+ $('total').textContent=$('bar').max=tasks.length;
+ $('estimateLabel').hidden=$('estimate').disabled=!isCareer();
+ $('reset').click();
+}
+for(const project of projects){
+ const button=document.createElement('button');
+ button.innerHTML='<strong>'+project.id+' · '+esc(project.name)+'</strong><span>'+esc(project.focus)+'</span>';
+ button.onclick=()=>persist(progress,project);
+ $('choices').append(button);
+}
+function renderProject(){
+ const project=active.project;
+ const estimate=tasks.reduce((sum,t)=>sum+(progress[t.id]?.estimate??t.hours),0);
+ $('estimates').textContent='共通任務預估合計 '+Number(estimate.toFixed(2))+' 小時 · 在各任務調整預估，通過前請親自驗收並留下證據。';
+ [...$('choices').children].forEach((el,i)=>el.setAttribute('aria-pressed',projects[i]===project));
+ $('brief').innerHTML=[['核心流程',project.flow],['AI 應用',project.ai],['工程驗收',project.challenge]]
+  .map(([label,text])=>'<dt>'+label+'</dt><dd>'+esc(text)+'</dd>').join('');
 }
 for(const s of ['全部狀態',...states])$('status').add(new Option(s,s==='全部狀態'?'':s));
 states.forEach(s=>$('state').add(new Option(s,s)));
 const statusOf=t=>progress[t.id]?.state||states[0];
 function render(){
+ if(isCareer())renderProject();
  const passed=tasks.filter(t=>statusOf(t)==='通過');
  $('count').textContent=$('bar').value=passed.length;
  $('percent').textContent=Number((passed.length*100/tasks.length).toFixed(1))+'%';
@@ -92,9 +144,11 @@ function render(){
  $('next').innerHTML=next?(progress[next.id]?'繼續學習':'開始學習')+'<span>'+next.id+' '+esc(next.topic)+'</span>'+icon('arrow'):'已全部通過';
  $('next').disabled=!next;
  $('next').onclick=()=>openTask(next);
- $('stages').innerHTML=[{id:'all',name:'全部任務',hours:540},...stages].map(s=>{
+ $('stages').innerHTML=[{id:'all',name:'全部任務'},...stages].map(s=>{
   const done=s.id==='all'?passed.length:passed.filter(t=>t.stage===s.id).length;
-  return '<button data-stage="'+s.id+'" aria-pressed="'+(stage===s.id)+'">'+icon(s.id)+s.name+'<span>'+done+' / '+s.hours+'</span></button>';
+  const total=s.id==='all'?tasks.length:tasks.filter(t=>t.stage===s.id).length;
+  const symbol=isCareer()&&s.id!=='all'?['L','N','A','M','T','S','C','M','A','J'][stages.indexOf(s)]:s.id;
+  return '<button data-stage="'+s.id+'" aria-pressed="'+(stage===s.id)+'">'+icon(symbol)+esc(s.name)+'<span>'+done+' / '+total+'</span></button>';
  }).join('');
  renderRows();
 }
@@ -128,9 +182,13 @@ $('pager').onclick=e=>{
 $('rows').onclick=e=>openTask(taskMap.get(e.target.closest('tr').dataset.id));
 function openTask(t){
  current=t.id;
- $('taskCode').textContent=t.id+'  /  '+stages.find(s=>s.id===t.stage).name+'  ·  預估 1 小時';
+ const index=stages.findIndex(s=>s.id===t.stage);
+ $('taskCode').textContent=t.id+'  /  '+stages[index].name+(isCareer()?'':'  ·  預估 1 小時');
+ $('estimate').value=progress[t.id]?.estimate??t.hours??'';
+ $('estimate').required=isCareer();
  $('taskName').textContent=t.topic;
- $('detail').innerHTML='<h3>學習目標</h3>'+esc(t.goal)+'<h3>最低實作</h3>'+esc(t.action)+'<h3>驗收標準</h3>'+esc(t.proof)+'<h3>核心參考</h3>'+
+ $('detail').innerHTML='<h3>學習目標</h3>'+esc(t.goal)+'<h3>最低實作</h3>'+esc(t.action)+
+ (isCareer()?'<h3>'+esc(active.project.name)+' · 階段練習</h3>'+esc(active.project.prompts[index]):'')+'<h3>驗收標準</h3>'+esc(t.proof)+'<h3>核心參考</h3>'+
  t.refs.map(r=>'<a target="_blank" rel="noopener" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>').join('')+'<h3>延伸閱讀</h3>'+esc(t.reading);
  $('state').value=statusOf(t);
  $('minutes').value=progress[t.id]?.minutes??0;
@@ -141,9 +199,9 @@ function openTask(t){
 $('editor').onsubmit=e=>{
  e.preventDefault();
  const item={state:$('state').value,minutes:Number($('minutes').value),note:$('note').value.trim()};
+ if(isCareer())item.estimate=Number($('estimate').value);
  if(item.state==='通過'&&!item.note){$('note').setCustomValidity('請留下人工驗收證據');$('note').reportValidity();return}
- $('drawer').close();
- persist({...progress,[current]:item});
+ if(persist({...progress,[current]:item}))$('drawer').close();
 };
 $('state').onchange=$('note').oninput=$('drawer').onclose=()=>$('note').setCustomValidity('');
 $('closeDrawer').onclick=()=>$('drawer').close();
@@ -151,8 +209,9 @@ $('drawer').onclick=e=>{if(e.target===$('drawer')&&e.clientX<$('drawer').getBoun
 document.addEventListener('click',e=>{if(!e.target.closest('details'))$('backup').open=false});
 $('saveFile').onclick=()=>{
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,progress},null,2)],{type:'application/json'}));
- a.download='cloudpath-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+ const data=isCareer()?{version:1,path:'career',...snapshot(active)}:{version:1,progress};
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download=(isCareer()?'cloudpath-career-':'cloudpath-')+new Date().toISOString().slice(0,10)+'.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  $('backup').open=false;
 };
@@ -160,20 +219,26 @@ $('loadFile').onclick=()=>{$('backup').open=false;$('file').click()};
 $('file').onchange=async e=>{
  const file=e.target.files[0];
  if(!file)return;
+ const target=active;
  try{
   const data=JSON.parse(await file.text());
+  if(target!==active){notify('已切換路線，請重新選擇備份');return}
   if(data.version!==1)throw Error();
-  const value=validate(data.progress);
-  if(confirm('以備份取代本機進度？（'+Object.keys(value).length+' 筆）'))persist(value);
+  if(data.path!==(isCareer()?'career':undefined)){notify('請切換到備份所屬路線再匯入');return}
+  const value=isCareer()?readCareer(data):{progress:validate(data.progress,active)};
+  if(confirm('以備份取代「'+active.title+'」本機進度？（'+Object.keys(value.progress).length+' 筆）'))persist(value.progress,value.project,true);
  }catch{notify('備份格式錯誤，未變更進度')}
- e.target.value='';
+ finally{e.target.value=''}
 };
 function route(){
- const market=location.hash==='#market';
+ if($('drawer').open)$('drawer').close();
+ const market=location.hash==='#market', career=location.hash==='#career';
+ selectPath(career?paths.career:paths.cloud);
+ $('backupScope').textContent=(career?'AI 求職':'Cloud Support')+' · 僅存於本機';
  $('market').hidden=!market;$('roadmap').hidden=market;
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(market?'#market':'#roadmap')));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(market?'#market':career?'#career':'#roadmap')));
  if(market&&!$('market').children.length)window.renderMarket($('market'));
  window.scrollTo(0,0);
 }
 window.onhashchange=route;
-render();route();
+route();

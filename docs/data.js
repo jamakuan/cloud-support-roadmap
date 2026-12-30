@@ -10854,5 +10854,643 @@ window.DATA={
       "source": "面試趣 · 面試自述公開摘錄，題目早於近一年",
       "url": "https://interview.tw/c/QOLX/positions/Cloud%20Support%20Engineer"
     }
-  ]
+  ],
+  "career": {
+    "stages": [
+      {
+        "id": "S01",
+        "name": "Python 與 Git"
+      },
+      {
+        "id": "S02",
+        "name": "HTTP 與 FastAPI"
+      },
+      {
+        "id": "S03",
+        "name": "PostgreSQL"
+      },
+      {
+        "id": "S04",
+        "name": "權限與業務流程"
+      },
+      {
+        "id": "S05",
+        "name": "React 全端介面"
+      },
+      {
+        "id": "S06",
+        "name": "AI 應用與評估"
+      },
+      {
+        "id": "S07",
+        "name": "快取與背景任務"
+      },
+      {
+        "id": "S08",
+        "name": "測試與品質"
+      },
+      {
+        "id": "S09",
+        "name": "部署與維運"
+      },
+      {
+        "id": "S10",
+        "name": "高雄求職準備"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "AI01",
+        "stage": "S01",
+        "topic": "開發環境",
+        "goal": "能重建工作目錄",
+        "action": "在終端機建立 Git repo、虛擬環境與第一個功能分支，提交可執行的 CLI",
+        "proof": "從新目錄依 README 啟動，解釋 git diff 與暫存區差異",
+        "reading": "Python venv 用於隔離套件（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "Pro Git 2e · Recording Changes to the Repository（細部段落與適用版本待查）",
+            "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+          }
+        ]
+      },
+      {
+        "id": "AI02",
+        "stage": "S01",
+        "topic": "資料結構與函式",
+        "goal": "表達作品的核心資料",
+        "action": "用有型別的函式新增、修改、刪除及依狀態查詢三筆模擬資料",
+        "proof": "獨立示範重複 ID 被拒、空查詢回空清單，解釋 dict 的用途",
+        "reading": "dataclasses 用於替換巢狀字典（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "Python 3 Tutorial · Data Structures（細部段落與適用版本待查）",
+            "url": "https://docs.python.org/3/tutorial/datastructures.html"
+          }
+        ]
+      },
+      {
+        "id": "AI03",
+        "stage": "S01",
+        "topic": "JSON 與例外",
+        "goal": "讓 CLI 重啟後保留資料",
+        "action": "拆出儲存模組，處理缺檔和格式錯誤",
+        "proof": "重啟後比對資料，示範損壞檔案不被覆寫並解釋例外範圍",
+        "reading": "Python Errors and Exceptions 用於細分錯誤（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "Python 3 Tutorial · Reading and Writing Files（細部段落與適用版本待查）",
+            "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+          }
+        ]
+      },
+      {
+        "id": "AI04",
+        "stage": "S02",
+        "topic": "請求驗證",
+        "goal": "把 CLI 功能開放給網頁",
+        "action": "在 FastAPI 建立 Pydantic 模型、POST 與 GET 路由，在 Swagger 操作",
+        "proof": "附建立成功和缺欄位的 201、422 回應，說明路徑與本文差異",
+        "reading": "OpenAPI Schema 用於核對資料型別（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "FastAPI Tutorial · Request Body（細部段落與適用版本待查）",
+            "url": "https://fastapi.tiangolo.com/tutorial/body/"
+          }
+        ]
+      },
+      {
+        "id": "AI05",
+        "stage": "S02",
+        "topic": "更新與錯誤處理",
+        "goal": "提供一致的 API 契約",
+        "action": "加入 PATCH、DELETE、分頁、排序與篩選，統一錯誤格式",
+        "proof": "以兩頁資料展示排序穩定，能重現 404 與 409 並解釋原因",
+        "reading": "HTTP Semantics 用於選擇狀態碼（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "FastAPI Tutorial · Handling Errors（細部段落與適用版本待查）",
+            "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/"
+          }
+        ]
+      },
+      {
+        "id": "AI06",
+        "stage": "S02",
+        "topic": "非同步與日誌",
+        "goal": "找出慢請求",
+        "action": "用 Middleware 加上請求 ID 和計時，對比兩個並行的模擬 I/O 請求",
+        "proof": "從日誌找出慢請求，解釋阻塞呼叫對 async 路由的影響",
+        "reading": "FastAPI Concurrency and async / await 用於判斷阻塞（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "FastAPI Tutorial · Middleware（細部段落與適用版本待查）",
+            "url": "https://fastapi.tiangolo.com/tutorial/middleware/"
+          }
+        ]
+      },
+      {
+        "id": "AI07",
+        "stage": "S03",
+        "topic": "資料表與遷移",
+        "goal": "避免無效關聯",
+        "action": "畫使用者、主紀錄與事件 ER 圖，以 SQLAlchemy 和 Alembic 建表並加外鍵與唯一約束",
+        "proof": "空庫完成遷移，展示孤兒紀錄和重複值被拒，解釋正規化取捨",
+        "reading": "Alembic Tutorial 用於演練降版（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · Constraints（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/ddl-constraints.html"
+          }
+        ]
+      },
+      {
+        "id": "AI08",
+        "stage": "S03",
+        "topic": "彙總查詢",
+        "goal": "找出沒有活動的使用者",
+        "action": "用 LEFT JOIN、GROUP BY 與 CTE 彙整每人的事件數，與 ORM 版本對照",
+        "proof": "展示零事件使用者仍在結果中，從 SQL 日誌辨認 N+1",
+        "reading": "SQLAlchemy Relationship Loading 用於減少查詢（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · Joins Between Tables（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/tutorial-join.html"
+          }
+        ]
+      },
+      {
+        "id": "AI09",
+        "stage": "S03",
+        "topic": "交易邊界",
+        "goal": "避免主紀錄和歷程不一致",
+        "action": "在同一交易更新狀態並寫入歷程，讓第二步刻意失敗",
+        "proof": "對照成功與回滾後兩表內容，解釋原子性和隔離性",
+        "reading": "Transaction Isolation 用於比較並行讀取（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · Transactions（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html"
+          }
+        ]
+      },
+      {
+        "id": "AI10",
+        "stage": "S03",
+        "topic": "索引選擇",
+        "goal": "改善列表查詢",
+        "action": "產生一萬筆模擬資料，建立複合索引前後執行 EXPLAIN ANALYZE",
+        "proof": "附兩份執行計畫，解釋掃描方式、耗時和寫入代價",
+        "reading": "Multicolumn Indexes 用於選擇欄位順序（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · Using EXPLAIN（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/using-explain.html"
+          }
+        ]
+      },
+      {
+        "id": "AI11",
+        "stage": "S04",
+        "topic": "身分驗證",
+        "goal": "保護使用者帳號",
+        "action": "實作註冊、密碼雜湊、登入及過期權杖處理，設定從環境讀取",
+        "proof": "示範過期回 401、資料庫無明文密碼，解釋重新登入流程",
+        "reading": "Session 管理用於比較撤銷機制（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "FastAPI Tutorial · OAuth2 with Password and JWT（細部段落與適用版本待查）",
+            "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+          }
+        ]
+      },
+      {
+        "id": "AI12",
+        "stage": "S04",
+        "topic": "角色與資料範圍",
+        "goal": "限制跨部門操作",
+        "action": "以依賴注入集中檢查角色與所屬部門，涵蓋列表、單筆及檔案下載",
+        "proof": "兩個部門交叉操作，附允許與拒絕矩陣並解釋伺服器判斷位置",
+        "reading": "OAuth2 Scopes 用於拆分權限（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "FastAPI Tutorial · OAuth2 with Password and JWT（細部段落與適用版本待查）",
+            "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+          }
+        ]
+      },
+      {
+        "id": "AI13",
+        "stage": "S04",
+        "topic": "狀態機與稽核",
+        "goal": "保留可追溯的異動",
+        "action": "將合法轉換放入 Service，資料存取抽到 Repository，寫入操作者、時間及前後狀態",
+        "proof": "示範合法流程、跳步與重送，解釋為何只有一次有效異動",
+        "reading": "唯一約束用於限制重複請求（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · Transactions（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html"
+          }
+        ]
+      },
+      {
+        "id": "AI14",
+        "stage": "S05",
+        "topic": "型別與表單",
+        "goal": "讓使用者建立資料",
+        "action": "以 React、TypeScript 和 Tailwind 製作表單與列表，顯示 API 欄位錯誤",
+        "proof": "在手機寬度建立資料，展示錯誤後保留輸入並說明型別邊界",
+        "reading": "React Router 用於保留詳情網址（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "React Learn · Using TypeScript（細部段落與適用版本待查）",
+            "url": "https://react.dev/learn/typescript"
+          }
+        ]
+      },
+      {
+        "id": "AI15",
+        "stage": "S05",
+        "topic": "查詢狀態",
+        "goal": "讓畫面正確反映伺服器資料",
+        "action": "用 TanStack Query 串接篩選、詳情與更新，處理載入、空值及重試",
+        "proof": "模擬斷線再恢復，展示成功更新後列表同步並解釋快取失效",
+        "reading": "Query Invalidation 用於整理重新抓取條件（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "React Learn · Managing State（細部段落與適用版本待查）",
+            "url": "https://react.dev/learn/managing-state"
+          }
+        ]
+      },
+      {
+        "id": "AI16",
+        "stage": "S05",
+        "topic": "完整操作流程",
+        "goal": "讓兩個角色協作",
+        "action": "加入登入、導覽、統計圖與角色操作，從建立一路走到結案",
+        "proof": "以兩個帳號錄製完整流程，解釋登出後如何清除前一人的畫面資料",
+        "reading": "React Preserving and Resetting State 用於切換帳號（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "React Learn · Managing State（細部段落與適用版本待查）",
+            "url": "https://react.dev/learn/managing-state"
+          }
+        ]
+      },
+      {
+        "id": "AI17",
+        "stage": "S06",
+        "topic": "模型介面",
+        "goal": "取得可驗證的結果",
+        "action": "用本機模型或模擬回應把一段描述轉成分類與摘要，使用 Pydantic 驗證 JSON",
+        "proof": "展示合法、缺欄與未知分類三種輸出，解釋提示與驗證的分工",
+        "reading": "Structured Output 用於約束輸出格式（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "Hugging Face Transformers · Chat templates（細部段落與適用版本待查）",
+            "url": "https://huggingface.co/docs/transformers/chat_templating"
+          },
+          {
+            "label": "FastAPI Tutorial · Request Body（細部段落與適用版本待查）",
+            "url": "https://fastapi.tiangolo.com/tutorial/body/"
+          }
+        ]
+      },
+      {
+        "id": "AI18",
+        "stage": "S06",
+        "topic": "文件與向量",
+        "goal": "追溯答案來源",
+        "action": "解析兩份自製 PDF，依段落切塊，保存頁碼、權限、版本與 embedding 到 pgvector",
+        "proof": "更新其中一份後舊版不再命中，能從結果指出原頁並解釋切塊方式",
+        "reading": "全文搜尋用於補足專有名詞（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "pgvector README · Querying（細部段落與適用版本待查）",
+            "url": "https://github.com/pgvector/pgvector#querying"
+          }
+        ]
+      },
+      {
+        "id": "AI19",
+        "stage": "S06",
+        "topic": "混合檢索與 RAG",
+        "goal": "回答時附可核對的依據",
+        "action": "先依權限過濾，再合併關鍵字和向量搜尋，重新排序後交給模型引用",
+        "proof": "用相同問題對照兩個角色的來源，無依據時拒答，解釋排名變化",
+        "reading": "Reciprocal Rank Fusion 用於合併不同分數（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "pgvector README · Hybrid Search（細部段落與適用版本待查）",
+            "url": "https://github.com/pgvector/pgvector#hybrid-search"
+          },
+          {
+            "label": "pgvector README · Querying（細部段落與適用版本待查）",
+            "url": "https://github.com/pgvector/pgvector#querying"
+          }
+        ]
+      },
+      {
+        "id": "AI20",
+        "stage": "S06",
+        "topic": "工具呼叫與安全",
+        "goal": "限制模型可執行的動作",
+        "action": "定義唯讀工具白名單，伺服器驗參數與權限，加入夾帶指令的測試文件",
+        "proof": "展示越權要求被拒且未產生異動，解釋文件指令為何不可信",
+        "reading": "OWASP LLM Prompt Injection 用於補充案例（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "FastAPI Tutorial · OAuth2 with Password and JWT（細部段落與適用版本待查）",
+            "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+          },
+          {
+            "label": "Hugging Face Transformers · Chat templates（細部段落與適用版本待查）",
+            "url": "https://huggingface.co/docs/transformers/chat_templating"
+          }
+        ]
+      },
+      {
+        "id": "AI21",
+        "stage": "S06",
+        "topic": "串流與成本",
+        "goal": "掌握模型使用代價",
+        "action": "顯示串流結果，記錄首字延遲、總耗時、輸入輸出 token 與估算單價，限制重試",
+        "proof": "重現逾時後可手動完成流程，說明中斷、重試與成本上限",
+        "reading": "SSE 用於支援中途取消（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "Transformers · Utilities for generation · Streamers（細部段落與適用版本待查）",
+            "url": "https://huggingface.co/docs/transformers/internal/generation_utils#streamers"
+          }
+        ]
+      },
+      {
+        "id": "AI22",
+        "stage": "S06",
+        "topic": "品質比較",
+        "goal": "量化檢索與回答差距",
+        "action": "建立至少 30 題含來源、無答案與權限情境的題庫，固定模型比較兩種檢索設定",
+        "proof": "交付命中率、人工答對率、正確拒答率、延遲與成本，列分母並解釋一題退步原因",
+        "reading": "混淆矩陣用於分析拒答錯誤（待查）",
+        "hours": 4,
+        "refs": [
+          {
+            "label": "scikit-learn · Precision and recall（細部段落與適用版本待查）",
+            "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics"
+          },
+          {
+            "label": "pgvector README · Hybrid Search（細部段落與適用版本待查）",
+            "url": "https://github.com/pgvector/pgvector#hybrid-search"
+          }
+        ]
+      },
+      {
+        "id": "AI23",
+        "stage": "S07",
+        "topic": "Redis 快取",
+        "goal": "減少重複查詢",
+        "action": "為統計 API 加入含角色範圍的快取鍵、TTL 和寫入失效",
+        "proof": "對照冷熱查詢及更新後結果，說明 Redis 不可用時如何讀原始資料",
+        "reading": "Cache Aside 用於分析過期資料（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "Redis · EXPIRE（細部段落與適用版本待查）",
+            "url": "https://redis.io/docs/latest/commands/expire/"
+          }
+        ]
+      },
+      {
+        "id": "AI24",
+        "stage": "S07",
+        "topic": "任務佇列",
+        "goal": "把耗時處理移出請求",
+        "action": "用 Celery 建立背景工作、排程與進度查詢，模擬暫時失敗後重試",
+        "proof": "同一任務重送兩次只留一份結果，解釋冪等鍵與重試上限",
+        "reading": "Celery Periodic Tasks 用於排程維護（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "Celery stable · Tasks（細部段落與適用版本待查）",
+            "url": "https://docs.celeryq.dev/en/stable/userguide/tasks.html"
+          }
+        ]
+      },
+      {
+        "id": "AI25",
+        "stage": "S07",
+        "topic": "併發與負載",
+        "goal": "避免同一筆資料被重複處理",
+        "action": "並發送出 100 次請求競爭 10 個名額，加入條件更新或列鎖再比較",
+        "proof": "附成功筆數、剩餘量、p95 延遲與失敗原因，解釋鎖的範圍",
+        "reading": "Deadlocks 用於檢視鎖定順序（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · Explicit Locking（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/explicit-locking.html"
+          }
+        ]
+      },
+      {
+        "id": "AI26",
+        "stage": "S08",
+        "topic": "單元測試",
+        "goal": "保護業務規則",
+        "action": "用 pytest 參數化涵蓋合法、非法與邊界轉換",
+        "proof": "刻意改壞一條規則再修復，附紅綠結果並解釋斷言",
+        "reading": "Fixtures 用於重用測試資料（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "pytest stable · How to parametrize fixtures and test functions（細部段落與適用版本待查）",
+            "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+          }
+        ]
+      },
+      {
+        "id": "AI27",
+        "stage": "S08",
+        "topic": "整合與回歸",
+        "goal": "讓錯誤可重現",
+        "action": "用隔離資料庫測試 API、越權和回滾，以 mock 模擬模型逾時與格式錯誤",
+        "proof": "離線重跑結果一致，解釋哪些模型品質仍需實際評估",
+        "reading": "FastAPI Testing 用於組裝測試用戶端（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "pytest stable · Monkeypatching（細部段落與適用版本待查）",
+            "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html"
+          },
+          {
+            "label": "pytest stable · How to parametrize fixtures and test functions（細部段落與適用版本待查）",
+            "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+          }
+        ]
+      },
+      {
+        "id": "AI28",
+        "stage": "S08",
+        "topic": "持續整合",
+        "goal": "在 PR 及早發現錯誤",
+        "action": "設定 GitHub Actions 執行 Ruff、型別檢查與 pytest，撰寫自我審查紀錄",
+        "proof": "展示一次失敗和修復後的工作紀錄，說明如何定位錯誤",
+        "reading": "GitHub Actions 權限用於縮小工作流程存取範圍（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "GitHub Actions · Building and testing Python（細部段落與適用版本待查）",
+            "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+          }
+        ]
+      },
+      {
+        "id": "AI29",
+        "stage": "S09",
+        "topic": "容器與啟動",
+        "goal": "讓他人重建作品",
+        "action": "撰寫 Dockerfile、Compose、環境範本、健康檢查與模擬資料初始化",
+        "proof": "在乾淨環境依 README 啟動並建立第一筆資料，說明服務啟動順序",
+        "reading": "Compose Healthcheck 用於等待資料庫就緒（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "Docker Compose · Quickstart（細部段落與適用版本待查）",
+            "url": "https://docs.docker.com/compose/gettingstarted/"
+          }
+        ]
+      },
+      {
+        "id": "AI30",
+        "stage": "S09",
+        "topic": "發布與回滾",
+        "goal": "讓展示環境可恢復",
+        "action": "在練習環境用 Nginx 代理 HTTPS，記錄版本、日誌及部署與回滾指令",
+        "proof": "模擬健康檢查失敗，從日誌定位並還原上一版，附前後版本與回應",
+        "reading": "Nginx 日誌格式用於追查上游連線失敗（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "Nginx · Configuring HTTPS servers（細部段落與適用版本待查）",
+            "url": "https://nginx.org/en/docs/http/configuring_https_servers.html"
+          },
+          {
+            "label": "Docker Compose · Quickstart（細部段落與適用版本待查）",
+            "url": "https://docs.docker.com/compose/gettingstarted/"
+          }
+        ]
+      },
+      {
+        "id": "AI31",
+        "stage": "S09",
+        "topic": "備份還原",
+        "goal": "確認備份可用",
+        "action": "將模擬資料備份後還原至另一個空庫，核對筆數及關聯",
+        "proof": "附校對查詢與耗時，解釋可恢復的時間點及資料缺口",
+        "reading": "Continuous Archiving 用於評估時間點還原（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · SQL Dump（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/backup-dump.html"
+          }
+        ]
+      },
+      {
+        "id": "AI32",
+        "stage": "S10",
+        "topic": "職缺對照",
+        "goal": "選出適合的投遞目標",
+        "action": "整理高雄後端與全端職缺，記錄日期、經歷門檻、必要技能、AI 用途與連結，依公司職務去重",
+        "proof": "選三個目標，逐項指出作品證據及缺口，區分 AI 輔助開發與產品整合",
+        "reading": "公司職涯頁用於核對刊登狀態，每兩週更新（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "104 高雄後端職缺 · 核對工作內容與年資（細部段落與適用版本待查）",
+            "url": "https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016"
+          }
+        ]
+      },
+      {
+        "id": "AI33",
+        "stage": "S10",
+        "topic": "作品交付",
+        "goal": "降低面試官體驗門檻",
+        "action": "整理 GitHub Profile、README、架構圖、ER 圖、API 文件、示範帳號、短影片與 AI 評估",
+        "proof": "請他人照文件完成核心操作，能說明一項效能改善的量測條件",
+        "reading": "Mermaid 用於維護架構圖（待查）",
+        "hours": 3,
+        "refs": [
+          {
+            "label": "GitHub Docs · About READMEs（細部段落與適用版本待查）",
+            "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+          }
+        ]
+      },
+      {
+        "id": "AI34",
+        "stage": "S10",
+        "topic": "履歷與投遞",
+        "goal": "讓履歷對應職缺需求",
+        "action": "寫後端與全端兩版中文履歷，附作品連結、可核實數據與投遞追蹤表",
+        "proof": "對照一則職缺逐條說明履歷證據，未投遞項目保留空白",
+        "reading": "職缺回饋用於調整下一輪優先序（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "104 高雄後端職缺 · 核對工作內容與年資（細部段落與適用版本待查）",
+            "url": "https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016"
+          },
+          {
+            "label": "GitHub Docs · About READMEs（細部段落與適用版本待查）",
+            "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+          }
+        ]
+      },
+      {
+        "id": "AI35",
+        "stage": "S10",
+        "topic": "模擬面試",
+        "goal": "能獨立解釋關鍵決策",
+        "action": "錄製自介，手寫一題 SQL 和一題資料結構題，畫出系統故障時的資料流",
+        "proof": "不看稿說明複雜度、替代架構與一個真實失敗案例，記錄待補強處",
+        "reading": "作品事故紀錄用於演練追問（待查）",
+        "hours": 2,
+        "refs": [
+          {
+            "label": "PostgreSQL 17 · Joins Between Tables（細部段落與適用版本待查）",
+            "url": "https://www.postgresql.org/docs/17/tutorial-join.html"
+          },
+          {
+            "label": "Python 3 Tutorial · Data Structures（細部段落與適用版本待查）",
+            "url": "https://docs.python.org/3/tutorial/datastructures.html"
+          }
+        ]
+      }
+    ]
+  }
 };

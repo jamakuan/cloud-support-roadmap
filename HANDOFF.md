@@ -2,6 +2,12 @@
 
 新對話先核對 GitHub main 與待合併 PR，再讀 [協作規則](AGENTS.md)、[規格](SPEC.md)、[索引](README.md)、[路線](ROADMAP.md)、[進度](PROGRESS.md)、[任務表](tasks/README.md)、[實作規則](labs/README.md)、[L01](labs/L01-plan.md) 和[市場紀錄](job-market/README.md)。本輪從 main 的 2140d6e 接續。未合併前，完整內容在 roadmap-540h 分支。
 
+## 2026-12-30 · AI 求職分頁
+
+新增 AI01–AI35。維護 [任務資料](tasks/career.txt) 時依序填 ID、階段編號與名稱、預估小時、主題、目標、最低實作、驗收、來源鍵與延伸用途，以直線分隔。保留 ID，新增來源對照見 [career-sources](tasks/career-sources.txt)。本次核對核心連結頁名，細部段落、版本適用性及延伸閱讀仍待查。修改後依 README 重新產生資料。階段順序對應 docs/projects.js 每題十個練習。
+
+靜態網站以 cloudpath-career-v1 保存本機進度。後端同步留待後續設計。這次沒有替學習者登記時數或通過任務。
+
 ## 本輪已交付
 
 - [540 列任務](tasks/README.md) 各預估 1h，保留 L01–L07。依序為 Linux 80、網路 70、AWS 120、自動化 90、容器 25、監控資安 45、SAA 70、求職 40。執行 `python3 tasks/build.py --check` 重驗。每次修改同步核對 Issue，勿重排既有 ID。

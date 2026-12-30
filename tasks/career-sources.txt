@@ -1,0 +1,29 @@
+py|Python 3 Tutorial · Data Structures|https://docs.python.org/3/tutorial/datastructures.html
+io|Python 3 Tutorial · Reading and Writing Files|https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files
+git|Pro Git 2e · Recording Changes to the Repository|https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository
+api|FastAPI Tutorial · Request Body|https://fastapi.tiangolo.com/tutorial/body/
+err|FastAPI Tutorial · Handling Errors|https://fastapi.tiangolo.com/tutorial/handling-errors/
+sql|PostgreSQL 17 · Constraints|https://www.postgresql.org/docs/17/ddl-constraints.html
+join|PostgreSQL 17 · Joins Between Tables|https://www.postgresql.org/docs/17/tutorial-join.html
+txn|PostgreSQL 17 · Transactions|https://www.postgresql.org/docs/17/tutorial-transactions.html
+plan|PostgreSQL 17 · Using EXPLAIN|https://www.postgresql.org/docs/17/using-explain.html
+auth|FastAPI Tutorial · OAuth2 with Password and JWT|https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/
+ui|React Learn · Managing State|https://react.dev/learn/managing-state
+ts|React Learn · Using TypeScript|https://react.dev/learn/typescript
+llm|Hugging Face Transformers · Chat templates|https://huggingface.co/docs/transformers/chat_templating
+vec|pgvector README · Querying|https://github.com/pgvector/pgvector#querying
+hybrid|pgvector README · Hybrid Search|https://github.com/pgvector/pgvector#hybrid-search
+eval|scikit-learn · Precision and recall|https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics
+queue|Celery stable · Tasks|https://docs.celeryq.dev/en/stable/userguide/tasks.html
+lock|PostgreSQL 17 · Explicit Locking|https://www.postgresql.org/docs/17/explicit-locking.html
+cache|Redis · EXPIRE|https://redis.io/docs/latest/commands/expire/
+test|pytest stable · How to parametrize fixtures and test functions|https://docs.pytest.org/en/stable/how-to/parametrize.html
+mock|pytest stable · Monkeypatching|https://docs.pytest.org/en/stable/how-to/monkeypatch.html
+ci|GitHub Actions · Building and testing Python|https://docs.github.com/en/actions/tutorials/build-and-test-code/python
+docker|Docker Compose · Quickstart|https://docs.docker.com/compose/gettingstarted/
+backup|PostgreSQL 17 · SQL Dump|https://www.postgresql.org/docs/17/backup-dump.html
+readme|GitHub Docs · About READMEs|https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+jobs|104 高雄後端職缺 · 核對工作內容與年資|https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016
+middleware|FastAPI Tutorial · Middleware|https://fastapi.tiangolo.com/tutorial/middleware/
+stream|Transformers · Utilities for generation · Streamers|https://huggingface.co/docs/transformers/internal/generation_utils#streamers
+https|Nginx · Configuring HTTPS servers|https://nginx.org/en/docs/http/configuring_https_servers.html

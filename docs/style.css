@@ -150,3 +150,33 @@ h1{font-size:clamp(19px,5.6vw,24px)}
 .metrics{font-size:12px}
 #pager{padding:14px;gap:10px}
 }
+
+/* AI career path */
+#projectPanel{margin-top:22px;padding:22px}
+#projectPanel p{margin:6px 0 16px;color:var(--muted)}
+#choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#choices button{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left}
+#choices button:hover{background:#f5f8ff}
+#choices button[aria-pressed=true]{color:var(--blue);border-color:#86a8fc;background:#eff5ff}
+#choices span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+#brief{display:grid;grid-template-columns:max-content auto;gap:6px 16px;margin:18px 0 0}
+#brief dt{font-weight:600;color:var(--blue)}
+#brief dd{margin:0;color:#42536b}
+#estimates{font-size:13px;color:var(--muted);margin:10px 0 0}
+.inputs:has(#estimateLabel:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav{margin-left:30px;gap:20px}
+}
+@media(max-width:740px){
+ nav{margin:0;gap:0;justify-content:space-between}
+ #projectPanel{padding:16px;margin-top:16px}
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #choices button{padding:9px}
+ #brief{gap:8px 10px}
+}
+@media(max-width:400px){
+ nav .icon{display:none}
+ .inputs:has(#estimateLabel:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inputs:has(#estimateLabel:not([hidden])) label:first-child{grid-column:1/-1}
+}
