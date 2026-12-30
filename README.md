@@ -18,11 +18,32 @@
 
 開啟 CloudPath 的「AI 求職」分頁（網址加上 `#career`），先選主作品，再開啟任務。每題有十個階段練習，切換題目保留共通技能進度。任務的預估小時可改，實際分鐘另記。通過前請親自驗收並附證據。這條路線獨立於 Cloud Support 的 540 小時預算。
 
-開啟任務可依序練習，完成後先不看範例回答驗收題，再把實際輸出、解釋與缺口記在筆記。搜尋可用步驟或驗收題裡的關鍵字。144 個步驟可各自勾選和填寫整數分鐘，按「儲存進度」後生效。可搜尋 AI01-01 這類步驟編號。勾滿不會自動通過任務。
+開啟任務可依序練習，完成後先不看範例回答驗收題，再把實際輸出、解釋與缺口記在筆記。搜尋可用步驟或驗收題裡的關鍵字。每個步驟都能獨立勾選和填寫整數分鐘，按「儲存進度」後生效。可搜尋 AI01-01 這類步驟編號。勾滿不會自動通過任務。
 
 任務總分鐘包含每步分鐘與「其他分鐘」。舊紀錄會保留在其他分鐘，例如舊有 90 分鐘，新做 30 分鐘就合計 120 分鐘。若只是把舊時間分配到各步驟，請同步扣減其他分鐘。取消勾選會保留時間。舊版網頁重新編輯會遺失該任務的步驟明細，請先更新頁面再操作。
 
 在「AI 求職」頁匯出 JSON 可備份主作品、預估、狀態、各步驟勾選、實際分鐘和筆記。換裝置後回到同一分頁匯入，會取代該路線的本機資料。兩條路線分開備份，沒有跨裝置自動同步。
+
+### 十階段教材
+
+[AI 求職總計畫與階段驗收](tasks/career/epic.md) · [GitHub Epic #53](https://github.com/jamakuan/cloud-support-roadmap/issues/53)
+
+| 階段 | 教材 | GitHub 追蹤 |
+|---|---|---|
+| 01 | [Python 與 Git](tasks/career/phase-01.md) | [CLI 重建與資料保存](https://github.com/jamakuan/cloud-support-roadmap/issues/54) |
+| 02 | [HTTP 與 FastAPI](tasks/career/phase-02.md) | [請求驗證與排錯](https://github.com/jamakuan/cloud-support-roadmap/issues/55) |
+| 03 | [PostgreSQL](tasks/career/phase-03.md) | [資料一致性與查詢效能](https://github.com/jamakuan/cloud-support-roadmap/issues/56) |
+| 04 | [權限與業務流程](tasks/career/phase-04.md) | [身分、授權與重送](https://github.com/jamakuan/cloud-support-roadmap/issues/57) |
+| 05 | [React 全端介面](tasks/career/phase-05.md) | [表單、狀態與身分切換](https://github.com/jamakuan/cloud-support-roadmap/issues/58) |
+| 06 | [AI 應用與評估](tasks/career/phase-06.md) | [檢索、權限與品質比較](https://github.com/jamakuan/cloud-support-roadmap/issues/59) |
+| 07 | [快取與背景任務](tasks/career/phase-07.md) | [快取、重試與併發](https://github.com/jamakuan/cloud-support-roadmap/issues/60) |
+| 08 | [測試與品質](tasks/career/phase-08.md) | [回歸、審查與 CI](https://github.com/jamakuan/cloud-support-roadmap/issues/61) |
+| 09 | [部署與維運](tasks/career/phase-09.md) | [發布、回滾與還原](https://github.com/jamakuan/cloud-support-roadmap/issues/62) |
+| 10 | [高雄求職準備](tasks/career/phase-10.md) | [作品展示與答辯](https://github.com/jamakuan/cloud-support-roadmap/issues/63) |
+
+建議先選一個作品。進入 AI01 後，先預測輸出再展開解說，依畫面順序練習。追蹤編號不代表操作順序。搜尋「手繪」、「AI 協作」或「進階選修」可找出相關任務。總步數包含選修，人工驗收不要求完成選修。
+
+Markdown 清單和網頁共用步驟 ID，勾選狀態沒有跨平台同步。舊備份可匯入，已通過的任務不會因增加練習自動重設。新版備份若包含新增步驟，請使用新版頁面還原。
 
 ## 每日學習紀錄
 

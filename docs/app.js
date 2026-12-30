@@ -188,7 +188,7 @@ function render(){
 function renderRows(){
  const q=$('query').value.trim().toLowerCase(),status=$('status').value;
  const list=tasks.filter(t=>(stage==='all'||stage===t.stage)&&(!status||statusOf(t)===status)&&
-  (!q||[t.id,t.topic,t.goal,t.action,t.proof,...(t.steps||[]),...(t.stepIds||[]),t.question,stages.find(s=>s.id===t.stage).name].join(' ').toLowerCase().includes(q)));
+  (!q||[t.id,t.topic,t.goal,t.action,t.proof,...(t.steps||[]),...(t.stepIds||[]),t.question,t.lesson?.lesson,t.lesson?.interview,t.lesson?.cases[active.project?.id],...(t.tags||[]).map(tag=>tag.level+tag.mode),stages.find(s=>s.id===t.stage).name].join(' ').toLowerCase().includes(q)));
  const pages=Math.max(1,Math.ceil(list.length/pageSize));
  page=Math.min(page,pages);
  const start=(page-1)*pageSize;
@@ -215,17 +215,38 @@ $('pager').onclick=e=>{
  document.querySelector('.listing').scrollIntoView();
 };
 $('rows').onclick=e=>openTask(taskMap.get(e.target.closest('tr').dataset.id));
+function lessonView(t){
+ const l=t.lesson;
+ if(!l)return '';
+ const code='<pre><code>'+esc(l.code)+'</code></pre>';
+ const example=t.id==='AI35'
+  ? '<details><summary>先獨立作答，再看範例與解說</summary>'+code+esc(l.explain)+'</details>'
+  : code+'<details><summary>先預測結果，再看解說</summary>'+esc(l.explain)+'</details>';
+ return '<section class="lesson"><h3>開始前</h3>'+esc(l.before)+
+  '<h3>'+esc(active.project.name)+' · 本次練習</h3>'+esc(l.cases[active.project.id])+
+  '<h3>閱讀範例 · '+esc(l.language)+'</h3>'+esc(l.lesson)+
+  example+'</section>';
+}
+function assessment(t){
+ const l=t.lesson;
+ if(!l)return '';
+ return '<h3>面試追問</h3>'+esc(l.interview)+'<h3>學習證據</h3>'+esc(l.evidence)+
+  '<details class="phaseExam"><summary>階段驗收 · 完成本階段後練習</summary>'+esc(l.final)+'</details>';
+}
 function stepEditor(task){
  const saved=progress[task.id]?.stepProgress;
  const rows=task.stepIds.map((id,index)=>{
   const step=saved?.[id];
+  const tag=task.tags?.[index];
+  const badge=tag?'<span class="stepTag">'+esc(tag.label)+'</span>':'';
   return '<li data-step-id="'+esc(id)+'">'+
    '<label class="stepAction"><input type="checkbox" class="stepDone" '+(step?.done?'checked':'')+'>'+
-   '<span><strong>'+esc(id)+'</strong><span class="stepText">'+esc(task.steps[index])+'</span></span></label>'+
+   '<span><strong>'+esc(id)+'</strong>'+badge+'<span class="stepText">'+esc(task.steps[index])+'</span></span></label>'+
    '<label class="stepTime"><input class="stepMinutes" type="number" aria-label="'+esc(id)+' 實際分鐘" '+
    'min="0" max="999999" step="1" inputmode="numeric" required value="'+(step?.minutes??0)+'">分鐘</label></li>';
  });
  return '<h3>操作步驟 <span id="taskStepCount"></span> / '+rows.length+'</h3>'+
+  (task.lesson?'<p class="stepHint">請按畫面順序操作。獨立必修先關閉 AI，協作請記下驗證方式。步數含選修，選修不影響人工驗收。GitHub 勾選需手動更新。</p>':'')+
   '<p class="stepHint">可先記時間，完成後再勾選。儲存進度後生效，任務通過仍需人工驗收。</p>'+
   '<ol class="stepList">'+rows.join('')+'</ol>';
 }
@@ -311,10 +332,10 @@ function openTask(t,date=taipeiDay()){
  $('estimate').required=isCareer();
  $('taskName').textContent=t.topic;
  $('detail').innerHTML='<h3>學習目標</h3>'+esc(t.goal)+'<h3>最低實作</h3>'+esc(t.action)+
- (isCareer()?stepEditor(t)+
+ (isCareer()?lessonView(t)+stepEditor(t)+
  '<h3>'+esc(active.project.name)+' · 階段練習</h3>'+esc(active.project.prompts[index]):'')+
  '<h3>驗收標準</h3>'+esc(t.proof)+
- (isCareer()?'<h3>獨立驗收題</h3>'+esc(t.question):'')+'<h3>核心參考</h3>'+
+ (isCareer()?'<h3>獨立驗收題</h3>'+esc(t.question)+assessment(t):'')+'<h3>核心參考</h3>'+
  t.refs.map(r=>'<a target="_blank" rel="noopener" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>').join('')+'<h3>延伸閱讀</h3>'+esc(t.reading);
  $('state').value=statusOf(t);
  // v1 stores the task total, including every recorded step exactly once.

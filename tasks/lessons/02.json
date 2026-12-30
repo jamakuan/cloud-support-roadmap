@@ -1,0 +1,246 @@
+{
+  "AI04": {
+    "before": "能執行 Phase 01 的新增函式、辨識 JSON 物件。啟用練習用虛擬環境，安裝 FastAPI、Pydantic 2、Uvicorn 與 HTTPX，準備 curl。範例只用模擬資料。",
+    "lesson": "第一次以 HTTPS 連到新站台時，以 HTTP/1.1 為例，瀏覽器先查 DNS 取得 IP，再連到主機的 TCP 連接埠，透過 TLS 驗證站台並建立加密連線，才交換 HTTP 訊息。REST 常用名詞表示資源，例如 POST /records 新增，GET /records/1 讀取。Header 描述資料格式，本文承載 JSON，路徑的 1 指定資源。先用 TestClient 在程式內測試路由，再用 curl 檢查真正的本機連線。",
+    "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\nrows = []\n\nclass NewRecord(BaseModel):\n    title: str = Field(min_length=1)\n\n@app.post(\"/records\", status_code=201)\ndef create(item: NewRecord):\n    rows.append(item.title)\n    return {\"id\": len(rows), \"title\": item.title}\n\nif __name__ == \"__main__\":\n    with TestClient(app) as client:\n        for body in [{\"title\": \"例行檢查\"}, {}, {\"title\": \"\"}]:\n            r = client.post(\"/records\", json=body)\n            print(r.status_code, r.json())\n        assert rows == [\"例行檢查\"]",
+    "explain": "預期依序得到 201、422、422，只有第一次會執行 create。少了 title 與傳入空字串是兩種錯誤，查看 detail 中的 loc 和 type。min_length 不會排除全空白。示範用清單長度編號，只適用於此單次新增實驗。整合作品時沿用 Phase 01 的唯一 ID，避免刪除後重複編號。",
+    "extra": [
+      [
+        "05",
+        "手繪",
+        "從 https://example.org/records/1 畫出 DNS、IP、TCP 443、TLS、HTTP 往返。圈出本機 http://127.0.0.1:8000 不需要的 DNS 查詢和 TLS 握手。"
+      ],
+      [
+        "06",
+        "閱讀",
+        "辨認 POST /records、Content-Type: application/json、{\"title\":\"巡檢\"} 各自位於請求哪裡。先預測範例三次呼叫後 rows 有幾筆。"
+      ],
+      [
+        "07",
+        "手寫",
+        "在虛擬環境執行 python -m pip install fastapi \"pydantic>=2,<3\" uvicorn httpx。將範例存成 practice.py，以 python practice.py 核對預測。"
+      ],
+      [
+        "08",
+        "手寫",
+        "將自己的服務存為 api.py，啟動 python -m uvicorn api:app --host 127.0.0.1 --port 8000。另開終端機用 curl -i http://127.0.0.1:8000/docs 查看狀態與 Content-Type。"
+      ],
+      [
+        "09",
+        "閱讀",
+        "在本機練習回應設定一個無敏感內容的 Cookie，例如 demo=blue。用同一個 TestClient 再次請求，對照第一次 response.headers.get(\"set-cookie\") 與第二次 response.request.headers.get(\"cookie\")。"
+      ],
+      [
+        "10",
+        "除錯",
+        "先停掉本機服務，再用 curl -i 讀取剛才的網址。重啟後查詢一條不存在的路徑。比對連線遭拒與 HTTP 404，指出哪一次已抵達應用程式。"
+      ],
+      [
+        "11",
+        "協作",
+        "請 AI 產生純空白、缺欄位、錯誤型別三組 JSON。自己決定標題規則，先去除首尾空白再檢查長度，逐筆核對非預期資料沒有寫入。"
+      ],
+      [
+        "12",
+        "選修",
+        "以 Postman 桌面版在本機重送有效的 POST，透過 GET 取回資料。將狀態碼及本文與 Swagger 的結果對照，不使用真實憑證。"
+      ]
+    ],
+    "order": [
+      "05",
+      "06",
+      "07",
+      "01",
+      "02",
+      "08",
+      "03",
+      "04",
+      "09",
+      "10",
+      "11",
+      "12"
+    ],
+    "cases": [
+      "用同一設備 ID 建立兩張不同報修單，第三張缺少故障描述應回 422。",
+      "建立庫存預留，限制數量必須為正整數。查回有效預留並驗證零件數為零時拒絕寫入。",
+      "提交文件名稱及格式，限制為 PDF 或 TXT。查回處理狀態，未知格式應被拒絕。",
+      "送出客服訊息並依序號查回，空白訊息不得入列。",
+      "新增報價版本，查回幣別與金額，移除幣別再送出應得到 422。",
+      "建立健康檢查與告警接收路由，保留服務名稱缺漏時的欄位位置。"
+    ],
+    "interview": "如果瀏覽器回報憑證名稱不符，會看到 FastAPI 的 422 嗎？從連線順序解釋。TestClient 成功又能排除哪些問題？",
+    "evidence": "保留連線圖、有效資料的 POST 和 GET 結果、422 欄位及失敗前後筆數。獨立示範停止服務與錯誤路徑的差異，日誌遮蔽 Cookie 值。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "閱讀",
+      "驗收"
+    ],
+    "refs": [
+      [
+        "MDN · How browsers work · DNS lookup、TCP handshake、TLS negotiation，核對連線圖",
+        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      ],
+      [
+        "FastAPI · Testing · Using TestClient，在程式內驗證請求",
+        "https://fastapi.tiangolo.com/tutorial/testing/"
+      ],
+      [
+        "MDN · Using HTTP cookies · Set-Cookie 與 Cookie，辨識往返方向",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+      ]
+    ]
+  },
+  "AI05": {
+    "before": "能從 AI04 的服務新增和查回資料。準備可重設的練習資料，確認新增 API 可接收自訂唯一編號。",
+    "lesson": "查詢參數決定要看哪一批資料，例如 /records?state=open&page=2。先篩選，再固定排序，最後切頁。PATCH 只修改明示的欄位，未傳值和明確傳入 null 意義不同。用 404 表示找不到指定資源，409 表示請求和現有資料衝突，例如新增已存在的編號。",
+    "code": "def page(rows, number):\n    if number < 1:\n        raise ValueError(\"頁碼從 1 開始\")\n    matches = [r for r in rows if r[\"state\"] == \"open\"]\n    matches.sort(key=lambda r: (r[\"time\"], r[\"id\"]))\n    start = (number - 1) * 2\n    return [r[\"id\"] for r in matches[start:start + 2]]\n\nrows = [{\"id\": n, \"state\": \"closed\" if n == 3 else \"open\",\n         \"time\": \"09:00\"} for n in [4, 3, 1, 2]]\nprint(page(rows, 1), page(rows, 2), page(rows, 3))\nassert page(rows[::-1], 1) == [1, 2]",
+    "explain": "預期是 [1, 2]、[4]、[]。相同時間要用唯一 ID 打破平手。拿掉 ID 後，反轉輸入再測會使結果依賴原始順序。這裡的時間是同日固定格式，實際跨日資料要用完整時間戳。分頁期間若有新增或刪除，固定排序仍無法保證頁碼不漂移。",
+    "extra": [
+      [
+        "05",
+        "閱讀",
+        "手算範例每頁的起點及結束位置。說明如果先切頁再過濾狀態，為什麼第一頁可能不足兩筆。"
+      ],
+      [
+        "06",
+        "除錯",
+        "暫時拿掉 ID 排序條件，先跑反轉輸入的斷言，再比較原始與反轉資料的分頁結果。找出造成差異的同時刻資料並還原。"
+      ],
+      [
+        "07",
+        "手寫",
+        "用 FastAPI 的 Query(ge=1) 限制頁碼，驗證 page=0 回 422，超出最後一頁時回 200 和空清單。"
+      ],
+      [
+        "08",
+        "手寫",
+        "用 Pydantic 的 model_dump(exclude_unset=True) 取得 PATCH 有提供的欄位。比較 {}、{\"title\":null} 與只改標題三種結果，明確拒絕將必填標題設為 null。"
+      ],
+      [
+        "09",
+        "協作",
+        "請 AI 草擬一份錯誤格式，自己以 HTTPException 的 detail 放入 code 與 message。實作重複 ID 的 409，核對原紀錄仍在。"
+      ],
+      [
+        "10",
+        "驗收",
+        "不看解答，向同一筆資料連送兩次 DELETE。依本題規格核對第一次刪除成功、第二次 404，並用 GET 驗證最終狀態。"
+      ]
+    ],
+    "order": [
+      "05",
+      "01",
+      "02",
+      "06",
+      "07",
+      "08",
+      "03",
+      "09",
+      "04",
+      "10"
+    ],
+    "cases": [
+      "依狀態分頁查報修單，PATCH 故障描述後核對設備編號不變。",
+      "用預留 ID 測試重複建立與取消，確認第二次取消沒有重複釋放庫存。",
+      "依文件篩選版本，用相同上傳時間測試分頁。重複版本應回 409。",
+      "查詢指定序號之後的對話，連取兩頁，核對接續時沒有重複或遺漏。",
+      "只更新報價備註，保留原幣別和金額。重複建立同一報價版本應回 409。",
+      "分頁查未復原事件，變更單筆狀態後確認它已離開清單。"
+    ],
+    "interview": "第二次 DELETE 的狀態碼和第一次不同，為什麼仍可能符合冪等性？翻頁之間若插入一筆較早的資料，原本的第二頁可能如何改變？",
+    "evidence": "附固定資料集的兩頁 ID、反轉前後的比較、PATCH 前後差異，以及 404、409 回應。獨立說明未傳欄位與 null 的差異並驗證失敗不改原值。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "手寫",
+      "驗收"
+    ],
+    "refs": [
+      [
+        "FastAPI · Body Updates · Using Pydantic’s exclude_unset parameter，保留未傳欄位",
+        "https://fastapi.tiangolo.com/tutorial/body-updates/"
+      ]
+    ]
+  },
+  "AI06": {
+    "before": "能用 curl 檢查本機回應，能閱讀 Python 函式與日誌。以單一 Uvicorn worker 測試，所有延遲皆用本機模擬。",
+    "lesson": "async def 宣告協程函式，await 讓協程等待結果。當它等待尚未完成的非同步 I/O，事件迴圈就有機會處理其他工作。若直接在同一事件迴圈執行 time.sleep，其他請求也會被拖住。Middleware 包住路由處理過程，讓你用同一個請求 ID 比對進出時間，區分用戶端等待與服務端處理。",
+    "code": "import asyncio\nfrom time import perf_counter\n\nasync def wait_for_job(key, delay):\n    start = perf_counter()\n    await asyncio.sleep(delay)\n    print(key, round(perf_counter() - start, 3))\n    return key\n\nasync def main():\n    keys = await asyncio.gather(wait_for_job(\"slow\", 0.2),\n                                wait_for_job(\"fast\", 0.02))\n    print(keys)\n    assert keys == [\"slow\", \"fast\"]\n\nasyncio.run(main())",
+    "explain": "通常先看到 fast，再看到 slow。gather 回傳的清單依輸入順序排列，因此最後仍是 ['slow', 'fast']。實測秒數會波動。範例量測協程內部耗時，若協程尚未開始，排隊時間不會算進去，所以還要從用戶端量測整趟請求。",
+    "extra": [
+      [
+        "05",
+        "閱讀",
+        "將範例存成 waits.py，用 python waits.py 執行。比較印出順序、回傳順序和自己的預測。"
+      ],
+      [
+        "06",
+        "手繪",
+        "在同一條時間軸標出慢、快請求送出、進入 Middleware、離開、收到回應四個位置，畫出等待能重疊的區段。"
+      ],
+      [
+        "07",
+        "手寫",
+        "用 httpx.AsyncClient 對本機路由發送請求。用 time.perf_counter 在送出前後計時，保存路徑、狀態、回應的 X-Request-ID 與總毫秒數。"
+      ],
+      [
+        "08",
+        "除錯",
+        "在練習 API 加入 CORSMiddleware，只允許 http://localhost:5173 與 GET。以 OPTIONS /records 搭配 Origin 和 Access-Control-Request-Method: GET，分別用 5173、5174 兩個來源測試，核對 Access-Control-Allow-Origin。"
+      ],
+      [
+        "09",
+        "協作",
+        "請 AI 根據去識別化的計時表提出兩個慢請求假設。親自重跑三輪，以請求 ID 核對時間軸，指出哪些延遲無法只靠服務端耗時解釋。"
+      ],
+      [
+        "10",
+        "面試",
+        "模擬面試，不看稿口頭說明瀏覽器跨來源讀取失敗與服務端阻塞的差別。附成功的普通 GET、失敗的預檢及一次恢復非同步後的測量。"
+      ]
+    ],
+    "order": [
+      "05",
+      "06",
+      "01",
+      "02",
+      "07",
+      "03",
+      "04",
+      "08",
+      "09",
+      "10"
+    ],
+    "cases": [
+      "讓設備歷史查詢延遲，同時送出快速報修查詢，依請求 ID 比對。",
+      "讓盤點統計延遲，觀察查詢預留狀態的回應是否一起變慢。",
+      "模擬讀取文件延遲，同時查詢處理狀態，保留兩筆日誌。",
+      "同時模擬慢速查詢對話歷史與讀取最新訊息，找出延遲來源。",
+      "模擬報價匯整等待，量測單筆請購查詢的用戶端耗時。",
+      "讓事故彙總延遲，觀察健康檢查受到的影響並比較修正前後。"
+    ],
+    "interview": "為何 curl 能讀取資料，但瀏覽器的跨來源 JavaScript 無法讀取？若快請求在 Middleware 內只花 5 毫秒，用戶端卻等了 1 秒，還要蒐集哪些證據？",
+    "evidence": "附請求 ID、兩端計時、阻塞與還原後的比較表，以及兩種來源的預檢結果。說明 CORS 由瀏覽器執行，不能取代 API 授權。不可記錄原始 Cookie 或權杖。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "手寫",
+      "除錯"
+    ],
+    "refs": [
+      [
+        "FastAPI · CORS preflight requests，辨認 OPTIONS 預檢",
+        "https://fastapi.tiangolo.com/tutorial/cors/"
+      ],
+      [
+        "Python 3 · asyncio.gather，對照輸入與回傳順序",
+        "https://docs.python.org/3/library/asyncio-task.html#asyncio.gather"
+      ],
+      [
+        "Python 3 · time.perf_counter，量測經過時間",
+        "https://docs.python.org/3/library/time.html#time.perf_counter"
+      ]
+    ]
+  }
+}
