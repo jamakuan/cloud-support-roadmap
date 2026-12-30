@@ -96,6 +96,9 @@ body:has(dialog[open]){overflow:hidden}
 #taskName{font-size:25px;margin:8px 0}
 #detail{color:#42536b;overflow-wrap:anywhere}
 #detail h3{font-size:14px;margin:19px 0 5px;color:var(--ink)}
+#detail ol{padding-left:1.6em;margin:6px 0}
+#detail li+li{margin-top:7px}
+#detail li::marker{font-weight:600;color:var(--blue)}
 #detail a{display:block;color:var(--blue);margin:5px 0}
 #detail a:hover{text-decoration:underline}
 .inputs{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0 14px;border-top:1px solid var(--line);padding-top:18px}

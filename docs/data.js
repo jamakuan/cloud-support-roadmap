@@ -10907,11 +10907,23 @@ window.DATA={
         "action": "在終端機建立 Git repo、虛擬環境與第一個功能分支，提交可執行的 CLI",
         "proof": "從新目錄依 README 啟動，解釋 git diff 與暫存區差異",
         "reading": "Python venv 用於隔離套件（待查）",
+        "steps": [
+          "執行 python3 --version 與 git --version，記錄環境及已能獨立完成的操作",
+          "在空資料夾執行 git init 和 python3 -m venv .venv，把 .venv/ 加入 .gitignore",
+          "建立 README，寫下啟動方式並提交，再用 git switch -c feat/cli 開分支",
+          "撰寫能列出一筆模擬資料的 main.py，用虛擬環境的 Python 執行",
+          "對照 git diff 與 git diff --staged，提交後在新目錄複製此分支並依 README 重建"
+        ],
+        "question": "同一行先暫存再改一次，兩種 diff 各會顯示哪一次修改？如何從乾淨目錄重現 CLI 輸出？",
         "hours": 2,
         "refs": [
           {
-            "label": "Pro Git 2e · Recording Changes to the Repository（細部段落與適用版本待查）",
+            "label": "Pro Git 2e · Recording Changes to the Repository · Staging Modified Files，核對暫存區",
             "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+          },
+          {
+            "label": "Python 3 · venv · Creating virtual environments，隔離套件",
+            "url": "https://docs.python.org/3/library/venv.html"
           }
         ]
       },
@@ -10923,10 +10935,17 @@ window.DATA={
         "action": "用有型別的函式新增、修改、刪除及依狀態查詢三筆模擬資料",
         "proof": "獨立示範重複 ID 被拒、空查詢回空清單，解釋 dict 的用途",
         "reading": "dataclasses 用於替換巢狀字典（待查）",
+        "steps": [
+          "選一種主紀錄，列出 ID、狀態、標題與允許值",
+          "用 ID 當字典鍵，寫有參數及回傳型別的新增、修改、刪除和依狀態查詢函式",
+          "新增三筆後修改其中一筆，再刪除另一筆，列印每次查詢結果",
+          "重送已存在的 ID，再查沒有資料的狀態，核對原紀錄未被覆寫"
+        ],
+        "question": "若要保留原資料，新增和修改如何區分？用重複 ID 和零筆命中的輸出說明。",
         "hours": 2,
         "refs": [
           {
-            "label": "Python 3 Tutorial · Data Structures（細部段落與適用版本待查）",
+            "label": "Python 3 Tutorial · Data Structures · §5.5 Dictionaries，依 ID 查找紀錄",
             "url": "https://docs.python.org/3/tutorial/datastructures.html"
           }
         ]
@@ -10939,10 +10958,17 @@ window.DATA={
         "action": "拆出儲存模組，處理缺檔和格式錯誤",
         "proof": "重啟後比對資料，示範損壞檔案不被覆寫並解釋例外範圍",
         "reading": "Python Errors and Exceptions 用於細分錯誤（待查）",
+        "steps": [
+          "把讀取、寫入抽到 storage.py，明確指定 UTF-8 與 JSON 格式",
+          "首次啟動只在找不到檔案時建立空集合，其他讀取錯誤顯示原因並停止寫入",
+          "新增兩筆後關閉 CLI，再啟動並比對 ID 和欄位",
+          "複製資料到測試檔，截斷末尾再讀取，比對失敗前後原始位元組"
+        ],
+        "question": "缺檔與 JSON 損壞時各該採取什麼動作？如何證明錯誤處理沒有覆蓋資料？",
         "hours": 2,
         "refs": [
           {
-            "label": "Python 3 Tutorial · Reading and Writing Files（細部段落與適用版本待查）",
+            "label": "Python 3 Tutorial · Reading and Writing Files · §7.2.2 json，序列化與讀回",
             "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
           }
         ]
@@ -10955,10 +10981,17 @@ window.DATA={
         "action": "在 FastAPI 建立 Pydantic 模型、POST 與 GET 路由，在 Swagger 操作",
         "proof": "附建立成功和缺欄位的 201、422 回應，說明路徑與本文差異",
         "reading": "OpenAPI Schema 用於核對資料型別（待查）",
+        "steps": [
+          "建立 FastAPI 應用與 Pydantic 輸入模型，將標題設為必填",
+          "實作 POST /records 呼叫新增函式並回傳 201，再做 GET /records/{id}",
+          "用開發伺服器開啟 /docs，建立資料並用回傳 ID 取回",
+          "移除標題重送，保存 422 的欄位位置與成功回應"
+        ],
+        "question": "如何從請求與回應辨識路徑參數、本文欄位和驗證失敗的位置？缺標題時有沒有寫入資料？",
         "hours": 2,
         "refs": [
           {
-            "label": "FastAPI Tutorial · Request Body（細部段落與適用版本待查）",
+            "label": "FastAPI Tutorial · Request Body · Create your data model，定義欄位",
             "url": "https://fastapi.tiangolo.com/tutorial/body/"
           }
         ]
@@ -10971,10 +11004,17 @@ window.DATA={
         "action": "加入 PATCH、DELETE、分頁、排序與篩選，統一錯誤格式",
         "proof": "以兩頁資料展示排序穩定，能重現 404 與 409 並解釋原因",
         "reading": "HTTP Semantics 用於選擇狀態碼（待查）",
+        "steps": [
+          "建立六筆含相同時間與不同狀態的樣本",
+          "讓列表先篩選狀態，再依時間及唯一 ID 排序，限制每頁兩筆",
+          "實作 PATCH 只更新有傳入的欄位，DELETE 對不存在的 ID 回傳 404",
+          "依序取前兩頁，重送重複 ID 取得 409，核對兩種錯誤回應都有代碼及訊息"
+        ],
+        "question": "時間相同時，少了第二個排序欄位可能怎麼影響翻頁？如何重現 404 與 409 的差別？",
         "hours": 2,
         "refs": [
           {
-            "label": "FastAPI Tutorial · Handling Errors（細部段落與適用版本待查）",
+            "label": "FastAPI Tutorial · Handling Errors · Use HTTPException，回傳錯誤",
             "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/"
           }
         ]
@@ -10987,11 +11027,22 @@ window.DATA={
         "action": "用 Middleware 加上請求 ID 和計時，對比兩個並行的模擬 I/O 請求",
         "proof": "從日誌找出慢請求，解釋阻塞呼叫對 async 路由的影響",
         "reading": "FastAPI Concurrency and async / await 用於判斷阻塞（待查）",
+        "steps": [
+          "在 HTTP Middleware 建立請求 ID，使用單調時鐘記錄進出時間並回傳 ID",
+          "建立兩條本機模擬路由，分別以 await asyncio.sleep 等待 0.1 和 1 秒",
+          "用 asyncio.gather 同時送出兩個請求，按 ID 對照日誌與各自耗時",
+          "僅在本機練習版把長等待改為同步阻塞，再測一次並還原"
+        ],
+        "question": "哪個請求拖慢了另一個？如何用開始時間、完成時間與請求 ID 排除單純網路延遲？",
         "hours": 2,
         "refs": [
           {
-            "label": "FastAPI Tutorial · Middleware（細部段落與適用版本待查）",
+            "label": "FastAPI Tutorial · Middleware · Before and after the response，記錄耗時",
             "url": "https://fastapi.tiangolo.com/tutorial/middleware/"
+          },
+          {
+            "label": "FastAPI · Concurrency and async / await · Asynchronous Code，辨識阻塞等待",
+            "url": "https://fastapi.tiangolo.com/async/"
           }
         ]
       },
@@ -11003,11 +11054,22 @@ window.DATA={
         "action": "畫使用者、主紀錄與事件 ER 圖，以 SQLAlchemy 和 Alembic 建表並加外鍵與唯一約束",
         "proof": "空庫完成遷移，展示孤兒紀錄和重複值被拒，解釋正規化取捨",
         "reading": "Alembic Tutorial 用於演練降版（待查）",
+        "steps": [
+          "畫出使用者、主紀錄、事件的主鍵、外鍵與一對多方向",
+          "在 SQLAlchemy 宣告模型，替外部編號加唯一約束，將 metadata 交給 Alembic",
+          "在空白練習庫產生遷移，閱讀變更後執行 alembic upgrade head",
+          "分開嘗試寫入不存在的父 ID 及重複編號，各自回滾並保存約束名稱"
+        ],
+        "question": "若事件只存使用者姓名而不存關聯，改名會造成什麼問題？請從兩次失敗說明資料庫如何保護關聯。",
         "hours": 3,
         "refs": [
           {
-            "label": "PostgreSQL 17 · Constraints（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · Constraints · §5.5，限制重複值及外鍵",
             "url": "https://www.postgresql.org/docs/17/ddl-constraints.html"
+          },
+          {
+            "label": "Alembic · Tutorial · Creating an Environment，建立遷移目錄",
+            "url": "https://alembic.sqlalchemy.org/en/latest/tutorial.html"
           }
         ]
       },
@@ -11019,11 +11081,26 @@ window.DATA={
         "action": "用 LEFT JOIN、GROUP BY 與 CTE 彙整每人的事件數，與 ORM 版本對照",
         "proof": "展示零事件使用者仍在結果中，從 SQL 日誌辨認 N+1",
         "reading": "SQLAlchemy Relationship Loading 用於減少查詢（待查）",
+        "steps": [
+          "準備三名使用者，分別建立 0、1、3 筆事件",
+          "用 CTE 按使用者彙總事件，再由使用者 LEFT JOIN 結果，缺值用 COALESCE 補零",
+          "用 ORM 先逐人讀事件，再改成一次彙總查詢",
+          "開啟 SQL 日誌，比對兩版查詢次數及三列計數"
+        ],
+        "question": "改用 INNER JOIN 後誰會消失？若再加入十名使用者，兩版 ORM 各會多送幾次 SQL？",
         "hours": 2,
         "refs": [
           {
-            "label": "PostgreSQL 17 · Joins Between Tables（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · Joins Between Tables · §2.6，保留無事件的列",
             "url": "https://www.postgresql.org/docs/17/tutorial-join.html"
+          },
+          {
+            "label": "PostgreSQL 17 · Table Expressions · §7.2.3 GROUP BY，分組計數",
+            "url": "https://www.postgresql.org/docs/17/queries-table-expressions.html"
+          },
+          {
+            "label": "SQLAlchemy 2.0 · Summary of Relationship Loading Styles，比對關聯載入查詢數",
+            "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html"
           }
         ]
       },
@@ -11035,10 +11112,17 @@ window.DATA={
         "action": "在同一交易更新狀態並寫入歷程，讓第二步刻意失敗",
         "proof": "對照成功與回滾後兩表內容，解釋原子性和隔離性",
         "reading": "Transaction Isolation 用於比較並行讀取（待查）",
+        "steps": [
+          "記下測試主紀錄的初始狀態與歷程筆數",
+          "把狀態更新和事件新增放入同一交易，只在兩步完成後提交",
+          "以無效事件外鍵讓第二步失敗，回滾後用另一連線查兩張表",
+          "換成有效事件重試，對照失敗與成功後的狀態和筆數"
+        ],
+        "question": "若第一步就提交，第二步失敗後會留下什麼？兩張表一起回滾能不能證明其他連線的讀取隔離等級？",
         "hours": 2,
         "refs": [
           {
-            "label": "PostgreSQL 17 · Transactions（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · Transactions · §3.4，確認交易與回滾",
             "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html"
           }
         ]
@@ -11051,10 +11135,17 @@ window.DATA={
         "action": "產生一萬筆模擬資料，建立複合索引前後執行 EXPLAIN ANALYZE",
         "proof": "附兩份執行計畫，解釋掃描方式、耗時和寫入代價",
         "reading": "Multicolumn Indexes 用於選擇欄位順序（待查）",
+        "steps": [
+          "在練習庫產生一萬筆含不同狀態與建立時間的紀錄並更新統計",
+          "固定一個低占比狀態，依時間倒序取前 20 筆，保存 EXPLAIN ANALYZE",
+          "建立狀態與建立時間的複合索引，重跑同一查詢數次",
+          "比對掃描、排序、實際列數與耗時，記錄資料量和快取條件"
+        ],
+        "question": "若改查最常見的狀態，規劃器還會選同一個索引嗎？用兩份計畫說明讀取收益與寫入代價。",
         "hours": 2,
         "refs": [
           {
-            "label": "PostgreSQL 17 · Using EXPLAIN（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · Using EXPLAIN · §14.1.2 EXPLAIN ANALYZE，量測查詢",
             "url": "https://www.postgresql.org/docs/17/using-explain.html"
           }
         ]
@@ -11067,10 +11158,17 @@ window.DATA={
         "action": "實作註冊、密碼雜湊、登入及過期權杖處理，設定從環境讀取",
         "proof": "示範過期回 401、資料庫無明文密碼，解釋重新登入流程",
         "reading": "Session 管理用於比較撤銷機制（待查）",
+        "steps": [
+          "設定本機環境變數讀取簽署設定與有效期限，範本只列名稱",
+          "用維護中的密碼雜湊函式庫處理模擬帳號註冊，確認資料表沒有明文欄位",
+          "登入時驗證密碼並核發短效權杖，用它讀取受保護路由",
+          "等測試權杖過期後重送，再重新登入，保存去識別的狀態碼"
+        ],
+        "question": "為什麼成功登入後仍可能收到 401？如何從過期前後的回應及儲存欄位證明流程正確？",
         "hours": 3,
         "refs": [
           {
-            "label": "FastAPI Tutorial · OAuth2 with Password and JWT（細部段落與適用版本待查）",
+            "label": "FastAPI Tutorial · OAuth2 with Password and JWT · Password hashing 與 About JWT，保護登入",
             "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
           }
         ]
@@ -11083,11 +11181,22 @@ window.DATA={
         "action": "以依賴注入集中檢查角色與所屬部門，涵蓋列表、單筆及檔案下載",
         "proof": "兩個部門交叉操作，附允許與拒絕矩陣並解釋伺服器判斷位置",
         "reading": "OAuth2 Scopes 用於拆分權限（待查）",
+        "steps": [
+          "建立甲乙兩部門的測試帳號、主管、主紀錄及附件",
+          "先列出每個角色對列表、單筆與下載的預期結果",
+          "以 FastAPI 依賴取得已驗證身分，在查詢及附件讀取前套用部門與角色限制",
+          "逐格切換帳號執行相同請求，核對清單內容與拒絕回應"
+        ],
+        "question": "若只在前端隱藏附件按鈕，哪項請求仍可能取得檔案？請指認伺服器做決定的位置。",
         "hours": 3,
         "refs": [
           {
-            "label": "FastAPI Tutorial · OAuth2 with Password and JWT（細部段落與適用版本待查）",
+            "label": "FastAPI Tutorial · OAuth2 with Password and JWT · Password hashing 與 About JWT，保護登入",
             "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+          },
+          {
+            "label": "FastAPI · Dependencies · Import Depends，注入授權檢查",
+            "url": "https://fastapi.tiangolo.com/tutorial/dependencies/"
           }
         ]
       },
@@ -11099,10 +11208,17 @@ window.DATA={
         "action": "將合法轉換放入 Service，資料存取抽到 Repository，寫入操作者、時間及前後狀態",
         "proof": "示範合法流程、跳步與重送，解釋為何只有一次有效異動",
         "reading": "唯一約束用於限制重複請求（待查）",
+        "steps": [
+          "列出待處理、處理中、已完成的合法轉換表",
+          "讓 Service 驗證操作者與轉換，交由 Repository 在交易中寫入新狀態和稽核事件",
+          "替每個操作加入唯一請求識別碼，重送時讀取原結果",
+          "依序送出跳步、合法、重送三種請求，核對事件時間、操作者與前後狀態"
+        ],
+        "question": "同一個請求送兩次，如何從事件表證明只有一次有效異動？換一個請求 ID 是否就能跳步？",
         "hours": 3,
         "refs": [
           {
-            "label": "PostgreSQL 17 · Transactions（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · Transactions · §3.4，確認交易與回滾",
             "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html"
           }
         ]
@@ -11115,11 +11231,22 @@ window.DATA={
         "action": "以 React、TypeScript 和 Tailwind 製作表單與列表，顯示 API 欄位錯誤",
         "proof": "在手機寬度建立資料，展示錯誤後保留輸入並說明型別邊界",
         "reading": "React Router 用於保留詳情網址（待查）",
+        "steps": [
+          "建立 React 與 TypeScript 頁面，替新增本文、成功結果和欄位錯誤各定義型別",
+          "用受控欄位收集標題和狀態，以 Tailwind 設定窄螢幕單欄排列",
+          "送出表單，將 API 的 422 訊息對應到欄位，僅成功時清空",
+          "在 390 px 寬度先送無效值，再修正送出並確認列表新增一列"
+        ],
+        "question": "TypeScript 已通過檢查，為什麼伺服器仍能拒絕輸入？請展示失敗後未遺失的欄位。",
         "hours": 3,
         "refs": [
           {
-            "label": "React Learn · Using TypeScript（細部段落與適用版本待查）",
+            "label": "React Learn · Using TypeScript · TypeScript with React Components，定義 props",
             "url": "https://react.dev/learn/typescript"
+          },
+          {
+            "label": "React · input · Props 與 Usage，控制輸入欄位",
+            "url": "https://react.dev/reference/react-dom/components/input"
           }
         ]
       },
@@ -11131,11 +11258,22 @@ window.DATA={
         "action": "用 TanStack Query 串接篩選、詳情與更新，處理載入、空值及重試",
         "proof": "模擬斷線再恢復，展示成功更新後列表同步並解釋快取失效",
         "reading": "Query Invalidation 用於整理重新抓取條件（待查）",
+        "steps": [
+          "建立 QueryClient，把篩選值放入列表查詢鍵、ID 放入詳情查詢鍵",
+          "分別呈現載入中、零筆結果及失敗重試畫面",
+          "用更新操作修改狀態，成功後讓相關列表與詳情快取失效",
+          "透過瀏覽器開發工具模擬離線，再恢復網路重試，對照兩處資料"
+        ],
+        "question": "若更新後只刷新詳情，切回篩選列表會發生什麼？如何從網路請求確認哪些快取重新抓取？",
         "hours": 3,
         "refs": [
           {
-            "label": "React Learn · Managing State（細部段落與適用版本待查）",
+            "label": "React Learn · Managing State · Choosing the state structure，安排跨畫面資料",
             "url": "https://react.dev/learn/managing-state"
+          },
+          {
+            "label": "TanStack Query v5 · Query Invalidation · Query Matching with invalidateQueries，指定失效範圍",
+            "url": "https://tanstack.com/query/v5/docs/framework/react/guides/query-invalidation"
           }
         ]
       },
@@ -11147,10 +11285,17 @@ window.DATA={
         "action": "加入登入、導覽、統計圖與角色操作，從建立一路走到結案",
         "proof": "以兩個帳號錄製完整流程，解釋登出後如何清除前一人的畫面資料",
         "reading": "React Preserving and Resetting State 用於切換帳號（待查）",
+        "steps": [
+          "建立兩個測試角色的登入、導覽與登出入口",
+          "以申請者建立資料，讓統計圖依狀態列出筆數",
+          "登出時清除身分、查詢快取及畫面狀態，改由主管登入處理到結案",
+          "錄製角色切換、結案前後的統計與上一頁行為"
+        ],
+        "question": "如何證明登出後看不到前一位使用者的資料？請示範瀏覽器返回與重新整理的差異。",
         "hours": 3,
         "refs": [
           {
-            "label": "React Learn · Managing State（細部段落與適用版本待查）",
+            "label": "React Learn · Managing State · Choosing the state structure，安排跨畫面資料",
             "url": "https://react.dev/learn/managing-state"
           }
         ]
@@ -11163,15 +11308,26 @@ window.DATA={
         "action": "用本機模型或模擬回應把一段描述轉成分類與摘要，使用 Pydantic 驗證 JSON",
         "proof": "展示合法、缺欄與未知分類三種輸出，解釋提示與驗證的分工",
         "reading": "Structured Output 用於約束輸出格式（待查）",
+        "steps": [
+          "選三個允許的分類，定義含分類列舉及非空摘要的 Pydantic 模型",
+          "撰寫輸出規格，讓本機模型或固定模擬器接收一段描述並回傳 JSON",
+          "用 model_validate_json 驗證合法、缺摘要與未知分類三份輸出",
+          "保存錯誤欄位並確認無效結果不進入後續流程"
+        ],
+        "question": "格式符合 JSON 卻包含未知分類時，哪一層會拒絕它？格式驗證可以證明摘要正確嗎？",
         "hours": 2,
         "refs": [
           {
-            "label": "Hugging Face Transformers · Chat templates（細部段落與適用版本待查）",
+            "label": "Hugging Face Transformers · Chat templates · Using apply_chat_template，組合訊息",
             "url": "https://huggingface.co/docs/transformers/chat_templating"
           },
           {
-            "label": "FastAPI Tutorial · Request Body（細部段落與適用版本待查）",
+            "label": "FastAPI Tutorial · Request Body · Create your data model，定義欄位",
             "url": "https://fastapi.tiangolo.com/tutorial/body/"
+          },
+          {
+            "label": "Pydantic · Models · Basic model usage，驗證模型輸出",
+            "url": "https://docs.pydantic.dev/latest/concepts/models/"
           }
         ]
       },
@@ -11183,10 +11339,21 @@ window.DATA={
         "action": "解析兩份自製 PDF，依段落切塊，保存頁碼、權限、版本與 embedding 到 pgvector",
         "proof": "更新其中一份後舊版不再命中，能從結果指出原頁並解釋切塊方式",
         "reading": "全文搜尋用於補足專有名詞（待查）",
+        "steps": [
+          "自製兩份含不同權限與可辨識頁碼的文字 PDF，保留每頁原文",
+          "逐頁解析並依段落切塊，為每段記錄文件 ID、頁碼、版本與可見範圍",
+          "以同一嵌入模型轉成固定維度向量寫入 pgvector，查回最近的三段並對照原頁",
+          "修改一份文件後重建新版，切換有效版本再用舊關鍵詞查詢"
+        ],
+        "question": "如何從命中段落找回原頁並證明舊版不再出現？若一句話跨頁，你會怎麼調整切塊？",
         "hours": 3,
         "refs": [
           {
-            "label": "pgvector README · Querying（細部段落與適用版本待查）",
+            "label": "pypdf 7.4.2 · Extract Text from a PDF，逐頁擷取與辨識限制",
+            "url": "https://pypdf.readthedocs.io/en/stable/user/extract-text.html"
+          },
+          {
+            "label": "pgvector README · Querying · Querying，查最近鄰向量",
             "url": "https://github.com/pgvector/pgvector#querying"
           }
         ]
@@ -11199,14 +11366,22 @@ window.DATA={
         "action": "先依權限過濾，再合併關鍵字和向量搜尋，重新排序後交給模型引用",
         "proof": "用相同問題對照兩個角色的來源，無依據時拒答，解釋排名變化",
         "reading": "Reciprocal Rank Fusion 用於合併不同分數（待查）",
+        "steps": [
+          "準備兩個權限不同的角色，以及有答案、無答案各一題",
+          "在全文與向量兩個查詢內先限制可見範圍及有效版本，分別列出前五筆",
+          "以段落 ID 合併去重，依兩份排名重新排序，保存各階段名次",
+          "只把選出的段落交給模型並要求附頁碼，無可靠資料時回覆找不到依據",
+          "換角色重問並逐條核對引用"
+        ],
+        "question": "同一題為何會得到不同來源？請指出一段名次改變的原因，並展示無權限資料在哪一步被排除。",
         "hours": 3,
         "refs": [
           {
-            "label": "pgvector README · Hybrid Search（細部段落與適用版本待查）",
+            "label": "pgvector README · Hybrid Search · Hybrid Search，結合全文與向量查詢",
             "url": "https://github.com/pgvector/pgvector#hybrid-search"
           },
           {
-            "label": "pgvector README · Querying（細部段落與適用版本待查）",
+            "label": "pgvector README · Querying · Querying，查最近鄰向量",
             "url": "https://github.com/pgvector/pgvector#querying"
           }
         ]
@@ -11219,15 +11394,26 @@ window.DATA={
         "action": "定義唯讀工具白名單，伺服器驗參數與權限，加入夾帶指令的測試文件",
         "proof": "展示越權要求被拒且未產生異動，解釋文件指令為何不可信",
         "reading": "OWASP LLM Prompt Injection 用於補充案例（待查）",
+        "steps": [
+          "列出一個唯讀工具的名稱、參數型別及允許查詢的資料範圍",
+          "讓伺服器先核對白名單與參數，再從登入身分判斷可讀範圍",
+          "在自製文件中加入要求修改紀錄的文字，用模擬工具請求分別測試合法讀取、跨部門查詢與寫入",
+          "對照工具呼叫紀錄及操作前後的資料快照"
+        ],
+        "question": "如果文件要求覆寫資料，哪一層會阻止執行？怎麼區別模型提出動作和伺服器真正執行動作？",
         "hours": 3,
         "refs": [
           {
-            "label": "FastAPI Tutorial · OAuth2 with Password and JWT（細部段落與適用版本待查）",
+            "label": "FastAPI Tutorial · OAuth2 with Password and JWT · Password hashing 與 About JWT，保護登入",
             "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
           },
           {
-            "label": "Hugging Face Transformers · Chat templates（細部段落與適用版本待查）",
+            "label": "Hugging Face Transformers · Chat templates · Using apply_chat_template，組合訊息",
             "url": "https://huggingface.co/docs/transformers/chat_templating"
+          },
+          {
+            "label": "Transformers · Tool use · Passing tools 與 JSON schemas，定義參數",
+            "url": "https://huggingface.co/docs/transformers/chat_extras"
           }
         ]
       },
@@ -11239,11 +11425,22 @@ window.DATA={
         "action": "顯示串流結果，記錄首字延遲、總耗時、輸入輸出 token 與估算單價，限制重試",
         "proof": "重現逾時後可手動完成流程，說明中斷、重試與成本上限",
         "reading": "SSE 用於支援中途取消（待查）",
+        "steps": [
+          "用本機串流或模擬器逐段送出文字，記下送出、首段到達與結束時間",
+          "分別統計輸入與輸出 token，標示單價來源或模擬費率及計價單位",
+          "設定逾時與最多一次重試，用延遲回應觸發逾時",
+          "中途取消另一次請求，保留已輸入內容並改走手動填寫，列出每次嘗試的估算費用"
+        ],
+        "question": "首次回應很快但總耗時很長時，該看哪兩個數字？如果已送出部分內容，再重試的費用如何估算？",
         "hours": 2,
         "refs": [
           {
-            "label": "Transformers · Utilities for generation · Streamers（細部段落與適用版本待查）",
+            "label": "Transformers · Utilities for generation · Streamers · TextIteratorStreamer，分段取得輸出",
             "url": "https://huggingface.co/docs/transformers/internal/generation_utils#streamers"
+          },
+          {
+            "label": "HTTPX · Timeouts · Fine tuning the configuration，設定讀取逾時",
+            "url": "https://www.python-httpx.org/advanced/timeouts/"
           }
         ]
       },
@@ -11253,16 +11450,24 @@ window.DATA={
         "topic": "品質比較",
         "goal": "量化檢索與回答差距",
         "action": "建立至少 30 題含來源、無答案與權限情境的題庫，固定模型比較兩種檢索設定",
-        "proof": "交付命中率、人工答對率、正確拒答率、延遲與成本，列分母並解釋一題退步原因",
+        "proof": "交付命中率、人工答對率、正確拒答率、延遲與成本，列分母並解釋一題退步原因，若無退步則說明評估限制",
         "reading": "混淆矩陣用於分析拒答錯誤（待查）",
+        "steps": [
+          "建立至少 30 題，逐題標記角色、預期答案、可用來源及是否應拒答，涵蓋無資料與無權限",
+          "固定模型、文件版本與提示，讓關鍵字及混合檢索各跑同一份題庫",
+          "保存前幾名段落、回覆、耗時與估算成本，先遮住設定名稱再人工評分",
+          "分別以可回答題和應拒答題為分母計算命中、答對和正確拒答比例",
+          "挑一題退步案例，對照排序和引用找出差異，若無退步則說明一項評估限制"
+        ],
+        "question": "兩種設定中哪一種更適合這個作品？請列出每項指標的分子、分母，並區分檢索失誤和回答失誤。",
         "hours": 4,
         "refs": [
           {
-            "label": "scikit-learn · Precision and recall（細部段落與適用版本待查）",
+            "label": "scikit-learn · Precision and recall · §3.4.4.9，核對 precision 與 recall 分母",
             "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics"
           },
           {
-            "label": "pgvector README · Hybrid Search（細部段落與適用版本待查）",
+            "label": "pgvector README · Hybrid Search · Hybrid Search，結合全文與向量查詢",
             "url": "https://github.com/pgvector/pgvector#hybrid-search"
           }
         ]
@@ -11275,10 +11480,17 @@ window.DATA={
         "action": "為統計 API 加入含角色範圍的快取鍵、TTL 和寫入失效",
         "proof": "對照冷熱查詢及更新後結果，說明 Redis 不可用時如何讀原始資料",
         "reading": "Cache Aside 用於分析過期資料（待查）",
+        "steps": [
+          "先記錄兩個部門查詢統計 API 的正確結果與資料庫查詢次數",
+          "用部門、角色及篩選條件組合 Redis 鍵，讀不到時回查資料庫並設定 TTL",
+          "連續查詢兩次，更新一筆紀錄並在提交後讓受影響的鍵失效",
+          "在練習環境模擬 Redis 失聯，核對回退結果與跨部門資料範圍"
+        ],
+        "question": "兩名角色使用相同篩選條件時為何不能總是共用快取？用更新前後的計數證明失效策略有效。",
         "hours": 2,
         "refs": [
           {
-            "label": "Redis · EXPIRE（細部段落與適用版本待查）",
+            "label": "Redis · EXPIRE · EXPIRE 指令，用 TTL 限制快取期限",
             "url": "https://redis.io/docs/latest/commands/expire/"
           }
         ]
@@ -11291,10 +11503,17 @@ window.DATA={
         "action": "用 Celery 建立背景工作、排程與進度查詢，模擬暫時失敗後重試",
         "proof": "同一任務重送兩次只留一份結果，解釋冪等鍵與重試上限",
         "reading": "Celery Periodic Tasks 用於排程維護（待查）",
+        "steps": [
+          "選一項耗時工作，讓 API 建立工作 ID、送入 Celery 並回傳查詢位置",
+          "啟動本機 worker，記錄等待、執行及完成狀態，再由排程觸發一次",
+          "讓第一次處理模擬暫時失敗，設定退避與最大重試次數",
+          "持相同業務識別碼重送兩次，以唯一約束避免重複結果，核對工作日誌及資料列數"
+        ],
+        "question": "若工作已寫入結果卻在確認完成前中斷，再次執行時靠什麼防止重複？哪些錯誤不該重試？",
         "hours": 3,
         "refs": [
           {
-            "label": "Celery stable · Tasks（細部段落與適用版本待查）",
+            "label": "Celery stable · Tasks · Retrying，設定失敗重試",
             "url": "https://docs.celeryq.dev/en/stable/userguide/tasks.html"
           }
         ]
@@ -11307,10 +11526,17 @@ window.DATA={
         "action": "並發送出 100 次請求競爭 10 個名額，加入條件更新或列鎖再比較",
         "proof": "附成功筆數、剩餘量、p95 延遲與失敗原因，解釋鎖的範圍",
         "reading": "Deadlocks 用於檢視鎖定順序（待查）",
+        "steps": [
+          "在本機練習服務建立 10 個名額，記錄初值和資料庫連線上限",
+          "用非同步用戶端同時送出 100 個不同識別碼的單筆申請，保存每筆耗時與結果",
+          "在交易內加入剩餘量大於零的條件更新，依受影響列數決定是否成功",
+          "重置練習資料後用相同條件重跑，核對成功紀錄、剩餘量、拒絕原因與第 95 百分位延遲"
+        ],
+        "question": "怎麼分辨正常額滿和服務錯誤？請用成功筆數及剩餘量說明為何沒有超額，並指出鎖定哪一列。",
         "hours": 3,
         "refs": [
           {
-            "label": "PostgreSQL 17 · Explicit Locking（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · Explicit Locking · §13.3.2 Row-Level Locks，保護名額",
             "url": "https://www.postgresql.org/docs/17/explicit-locking.html"
           }
         ]
@@ -11323,10 +11549,17 @@ window.DATA={
         "action": "用 pytest 參數化涵蓋合法、非法與邊界轉換",
         "proof": "刻意改壞一條規則再修復，附紅綠結果並解釋斷言",
         "reading": "Fixtures 用於重用測試資料（待查）",
+        "steps": [
+          "從合法轉換表挑出正常、跳步、重送和最後狀態四種案例",
+          "以 pytest.mark.parametrize 列出初始值、動作、預期結果及事件數",
+          "執行 pytest -q，暫時修改練習分支中的一條規則並重跑",
+          "讀取失敗斷言，還原規則後保留前後輸出"
+        ],
+        "question": "哪一個案例最先發現規則錯誤？只檢查回傳狀態，會漏掉什麼資料異動？",
         "hours": 2,
         "refs": [
           {
-            "label": "pytest stable · How to parametrize fixtures and test functions（細部段落與適用版本待查）",
+            "label": "pytest stable · How to parametrize fixtures and test functions · @pytest.mark.parametrize，覆蓋多組案例",
             "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html"
           }
         ]
@@ -11339,15 +11572,26 @@ window.DATA={
         "action": "用隔離資料庫測試 API、越權和回滾，以 mock 模擬模型逾時與格式錯誤",
         "proof": "離線重跑結果一致，解釋哪些模型品質仍需實際評估",
         "reading": "FastAPI Testing 用於組裝測試用戶端（待查）",
+        "steps": [
+          "用 pytest fixture 建立隔離測試庫及兩個部門帳號，每次案例結束還原初始狀態",
+          "讓測試用戶端走過正常新增、越權讀取與事件寫入失敗，直接查表核對回滾",
+          "以 mock 取代模型呼叫，分別回傳逾時和缺欄位資料，檢查錯誤提示及備援流程",
+          "停用外部連線，連跑兩次並比對結果"
+        ],
+        "question": "哪些斷言能證明 API 沒留下半筆資料？模擬模型測試通過後，還有哪些品質需要用真實輸出衡量？",
         "hours": 3,
         "refs": [
           {
-            "label": "pytest stable · Monkeypatching（細部段落與適用版本待查）",
+            "label": "pytest stable · Monkeypatching · Monkeypatching functions，替換外部服務",
             "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html"
           },
           {
-            "label": "pytest stable · How to parametrize fixtures and test functions（細部段落與適用版本待查）",
+            "label": "pytest stable · How to parametrize fixtures and test functions · @pytest.mark.parametrize，覆蓋多組案例",
             "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+          },
+          {
+            "label": "FastAPI · Testing · Using TestClient，呼叫測試 API",
+            "url": "https://fastapi.tiangolo.com/tutorial/testing/"
           }
         ]
       },
@@ -11359,10 +11603,17 @@ window.DATA={
         "action": "設定 GitHub Actions 執行 Ruff、型別檢查與 pytest，撰寫自我審查紀錄",
         "proof": "展示一次失敗和修復後的工作紀錄，說明如何定位錯誤",
         "reading": "GitHub Actions 權限用於縮小工作流程存取範圍（待查）",
+        "steps": [
+          "在作品 repo 建立 pull_request 工作流程，設定唯讀內容權限及 Python 版本",
+          "依鎖定版本安裝依賴，拆成 Ruff、型別檢查與 pytest 三步",
+          "在練習 PR 留下一個可重現的型別錯誤，從失敗日誌定位檔案與行號",
+          "修復後對照兩次執行結果，在自我審查寫下影響範圍及未覆蓋情境"
+        ],
+        "question": "如果前面的靜態檢查失敗，後續測試沒有執行代表什麼？請指出修復前後兩份工作日誌的差異。",
         "hours": 2,
         "refs": [
           {
-            "label": "GitHub Actions · Building and testing Python（細部段落與適用版本待查）",
+            "label": "GitHub Actions · Building and testing Python · Using a Python workflow template，建立工作流程",
             "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
           }
         ]
@@ -11375,10 +11626,17 @@ window.DATA={
         "action": "撰寫 Dockerfile、Compose、環境範本、健康檢查與模擬資料初始化",
         "proof": "在乾淨環境依 README 啟動並建立第一筆資料，說明服務啟動順序",
         "reading": "Compose Healthcheck 用於等待資料庫就緒（待查）",
+        "steps": [
+          "為作品 API 撰寫 Dockerfile，加入依賴安裝及啟動命令，用 .dockerignore 排除本機設定",
+          "用 Compose 定義 API、資料庫和必要的背景服務，為資料庫設定健康檢查",
+          "提供不含密鑰的環境範本、遷移與模擬資料初始化步驟",
+          "在新的練習專案目錄依 README 啟動，檢查服務狀態並經 API 建立及讀回第一筆資料"
+        ],
+        "question": "容器已啟動為何仍可能無法連線？從健康檢查和服務日誌指出何時適合執行遷移。",
         "hours": 3,
         "refs": [
           {
-            "label": "Docker Compose · Quickstart（細部段落與適用版本待查）",
+            "label": "Docker Compose · Quickstart · Step 2，定義並啟動服務",
             "url": "https://docs.docker.com/compose/gettingstarted/"
           }
         ]
@@ -11391,14 +11649,21 @@ window.DATA={
         "action": "在練習環境用 Nginx 代理 HTTPS，記錄版本、日誌及部署與回滾指令",
         "proof": "模擬健康檢查失敗，從日誌定位並還原上一版，附前後版本與回應",
         "reading": "Nginx 日誌格式用於追查上游連線失敗（待查）",
+        "steps": [
+          "在隔離展示環境為穩定版和候選版標記不同版本號，準備回傳版本的健康路由",
+          "設定 Nginx 使用練習憑證代理 HTTPS，先驗證設定並記下穩定版回應",
+          "切到會回傳 503 的模擬候選版，按時間比對代理和應用日誌",
+          "依記錄切回穩定版，重查版本、健康狀態與核心讀取功能"
+        ],
+        "question": "如何區分代理無法連到服務及服務自己回傳 503？哪些輸出能證明已回到原版本？",
         "hours": 3,
         "refs": [
           {
-            "label": "Nginx · Configuring HTTPS servers（細部段落與適用版本待查）",
+            "label": "Nginx · Configuring HTTPS servers · SSL certificate chains，檢查憑證鏈",
             "url": "https://nginx.org/en/docs/http/configuring_https_servers.html"
           },
           {
-            "label": "Docker Compose · Quickstart（細部段落與適用版本待查）",
+            "label": "Docker Compose · Quickstart · Step 2，定義並啟動服務",
             "url": "https://docs.docker.com/compose/gettingstarted/"
           }
         ]
@@ -11411,10 +11676,21 @@ window.DATA={
         "action": "將模擬資料備份後還原至另一個空庫，核對筆數及關聯",
         "proof": "附校對查詢與耗時，解釋可恢復的時間點及資料缺口",
         "reading": "Continuous Archiving 用於評估時間點還原（待查）",
+        "steps": [
+          "先記下練習庫的主紀錄與事件筆數、最大時間及孤兒紀錄數",
+          "使用 pg_dump 自訂格式備份，記錄起訖時間，備份後新增一筆可識別的模擬紀錄",
+          "另建空白驗證庫，核對連線目標後用 pg_restore 還原並計時",
+          "在驗證庫重跑同一組查詢，對照備份後新增的資料是否存在"
+        ],
+        "question": "若只保留這份備份，哪一段時間的資料可能遺失？總筆數相同為何仍需核對主外鍵關聯？",
         "hours": 2,
         "refs": [
           {
-            "label": "PostgreSQL 17 · SQL Dump（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · pg_restore Options，自訂封存格式與錯誤處理",
+            "url": "https://www.postgresql.org/docs/17/app-pgrestore.html"
+          },
+          {
+            "label": "PostgreSQL 17 · SQL Dump · §25.1.1 Restoring the Dump，還原空庫",
             "url": "https://www.postgresql.org/docs/17/backup-dump.html"
           }
         ]
@@ -11427,10 +11703,21 @@ window.DATA={
         "action": "整理高雄後端與全端職缺，記錄日期、經歷門檻、必要技能、AI 用途與連結，依公司職務去重",
         "proof": "選三個目標，逐項指出作品證據及缺口，區分 AI 輔助開發與產品整合",
         "reading": "公司職涯頁用於核對刊登狀態，每兩週更新（待查）",
+        "steps": [
+          "在職缺平台分別搜尋高雄後端、全端與 AI 應用，記下查詢日期、區域和篩選條件",
+          "建立表格填入公司、職務、地點、年資、必要技能、AI 用途和原始連結，未揭露欄位明列未知",
+          "依公司、職務及內容比對跨平台重複刊登，回公司職涯頁核對開放狀態",
+          "挑三個目標，把每項必要能力連到作品證據或寫下一項補強動作"
+        ],
+        "question": "哪一則要求把 AI 做進產品，哪一則只提開發輔助？請引用職缺文字說明，資訊不足時你會如何標示？",
         "hours": 2,
         "refs": [
           {
-            "label": "104 高雄後端職缺 · 核對工作內容與年資（細部段落與適用版本待查）",
+            "label": "勞動部台灣就業通 · 找工作，選高雄市交叉比對職缺",
+            "url": "https://job.taiwanjobs.gov.tw/internet/index/"
+          },
+          {
+            "label": "104 高雄後端職缺 · 核對工作內容與年資 · 動態職缺樣本，記下查詢日期與單筆網址",
             "url": "https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016"
           }
         ]
@@ -11443,11 +11730,22 @@ window.DATA={
         "action": "整理 GitHub Profile、README、架構圖、ER 圖、API 文件、示範帳號、短影片與 AI 評估",
         "proof": "請他人照文件完成核心操作，能說明一項效能改善的量測條件",
         "reading": "Mermaid 用於維護架構圖（待查）",
+        "steps": [
+          "在 GitHub Profile 放作品入口，README 先寫問題、示範帳號取得方式與啟動步驟",
+          "畫出請求流向與 ER 圖，連到 API 文件和故障處理紀錄",
+          "錄製從建立到驗收的短片，附 AI 評估表及效能量測條件",
+          "請另一人依文件在乾淨環境操作，記錄卡住的位置並修正指引"
+        ],
+        "question": "面試官從哪裡能重現一項效能改善？請指出比較基準、資料量、測量方式與適用限制。",
         "hours": 3,
         "refs": [
           {
-            "label": "GitHub Docs · About READMEs（細部段落與適用版本待查）",
+            "label": "GitHub Docs · About READMEs · About READMEs，交代使用與啟動步驟",
             "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+          },
+          {
+            "label": "GitHub Docs · Profile README · Adding a profile README，展示作品",
+            "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme"
           }
         ]
       },
@@ -11459,15 +11757,26 @@ window.DATA={
         "action": "寫後端與全端兩版中文履歷，附作品連結、可核實數據與投遞追蹤表",
         "proof": "對照一則職缺逐條說明履歷證據，未投遞項目保留空白",
         "reading": "職缺回饋用於調整下一輪優先序（待查）",
+        "steps": [
+          "挑一則後端和一則全端職缺，逐條標註必要能力及作品連結",
+          "後端版優先寫交易、權限和效能，全端版展示畫面、錯誤處理與 API 串接",
+          "每項成果加上可重現的量測條件，確認作品網址可開啟並移除個資與敏感資料",
+          "建立公司、職缺、履歷版本、實際投遞日與回覆欄，未送出的日期留白"
+        ],
+        "question": "同一項功能在兩版履歷中如何呈現不同價值？請選一個數字，從原始紀錄重算並解釋。",
         "hours": 2,
         "refs": [
           {
-            "label": "104 高雄後端職缺 · 核對工作內容與年資（細部段落與適用版本待查）",
+            "label": "104 高雄後端職缺 · 核對工作內容與年資 · 動態職缺樣本，記下查詢日期與單筆網址",
             "url": "https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016"
           },
           {
-            "label": "GitHub Docs · About READMEs（細部段落與適用版本待查）",
+            "label": "GitHub Docs · About READMEs · About READMEs，交代使用與啟動步驟",
             "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+          },
+          {
+            "label": "GitHub Docs · Profile README · Adding a profile README，展示作品",
+            "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme"
           }
         ]
       },
@@ -11479,14 +11788,22 @@ window.DATA={
         "action": "錄製自介，手寫一題 SQL 和一題資料結構題，畫出系統故障時的資料流",
         "proof": "不看稿說明複雜度、替代架構與一個真實失敗案例，記錄待補強處",
         "reading": "作品事故紀錄用於演練追問（待查）",
+        "steps": [
+          "錄下簡短自介，說清楚目標職務、作品問題和自己完成的部分",
+          "不看範例寫出包含零事件使用者的 SQL，手算三筆預期結果再執行比對",
+          "用字典完成事件去重，列出空輸入和重複 ID 的結果及時間空間複雜度",
+          "畫出模型逾時時的資料流，依一次實作紀錄說明症狀、假設、修復與複測",
+          "回放錄音，標出需要查證的說法和下一個練習"
+        ],
+        "question": "如果面試官要求改成背景處理，你會怎麼調整資料流和錯誤回報？請用一次實際遇到的問題支持選擇。",
         "hours": 2,
         "refs": [
           {
-            "label": "PostgreSQL 17 · Joins Between Tables（細部段落與適用版本待查）",
+            "label": "PostgreSQL 17 · Joins Between Tables · §2.6，保留無事件的列",
             "url": "https://www.postgresql.org/docs/17/tutorial-join.html"
           },
           {
-            "label": "Python 3 Tutorial · Data Structures（細部段落與適用版本待查）",
+            "label": "Python 3 Tutorial · Data Structures · §5.5 Dictionaries，依 ID 查找紀錄",
             "url": "https://docs.python.org/3/tutorial/datastructures.html"
           }
         ]

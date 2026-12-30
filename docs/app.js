@@ -155,7 +155,7 @@ function render(){
 function renderRows(){
  const q=$('query').value.trim().toLowerCase(),status=$('status').value;
  const list=tasks.filter(t=>(stage==='all'||stage===t.stage)&&(!status||statusOf(t)===status)&&
-  (!q||[t.id,t.topic,t.goal,t.action,t.proof,stages.find(s=>s.id===t.stage).name].join(' ').toLowerCase().includes(q)));
+  (!q||[t.id,t.topic,t.goal,t.action,t.proof,...(t.steps||[]),t.question,stages.find(s=>s.id===t.stage).name].join(' ').toLowerCase().includes(q)));
  const pages=Math.max(1,Math.ceil(list.length/pageSize));
  page=Math.min(page,pages);
  const start=(page-1)*pageSize;
@@ -188,7 +188,10 @@ function openTask(t){
  $('estimate').required=isCareer();
  $('taskName').textContent=t.topic;
  $('detail').innerHTML='<h3>學習目標</h3>'+esc(t.goal)+'<h3>最低實作</h3>'+esc(t.action)+
- (isCareer()?'<h3>'+esc(active.project.name)+' · 階段練習</h3>'+esc(active.project.prompts[index]):'')+'<h3>驗收標準</h3>'+esc(t.proof)+'<h3>核心參考</h3>'+
+ (isCareer()?'<h3>操作步驟</h3><ol>'+t.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'+
+ '<h3>'+esc(active.project.name)+' · 階段練習</h3>'+esc(active.project.prompts[index]):'')+
+ '<h3>驗收標準</h3>'+esc(t.proof)+
+ (isCareer()?'<h3>獨立驗收題</h3>'+esc(t.question):'')+'<h3>核心參考</h3>'+
  t.refs.map(r=>'<a target="_blank" rel="noopener" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>').join('')+'<h3>延伸閱讀</h3>'+esc(t.reading);
  $('state').value=statusOf(t);
  $('minutes').value=progress[t.id]?.minutes??0;
