@@ -183,3 +183,22 @@ h1{font-size:clamp(19px,5.6vw,24px)}
  .inputs:has(#estimateLabel:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
  .inputs:has(#estimateLabel:not([hidden])) label:first-child{grid-column:1/-1}
 }
+
+/* Career step checklist */
+#stepSummary{font-size:13px;color:#d8e4ff;margin:-6px 0 14px}
+#stepSummary b{color:white}
+.rowSteps{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+#detail .stepList{list-style:none;padding:0}
+#detail .stepList li{padding:12px;border:1px solid var(--line);border-radius:10px}
+#detail .stepList li:has(:checked){background:#f0faf6;border-color:#bee6d8}
+#editor .stepAction{display:flex;align-items:flex-start;gap:10px;font-weight:400;cursor:pointer}
+#editor .stepDone{flex:none;width:20px;height:20px;padding:0;margin:1px 0 0;accent-color:#08734f;cursor:pointer}
+.stepAction strong{font-size:13px;color:var(--blue)}
+.stepText{display:block}
+#editor .stepTime{display:flex;align-items:center;gap:8px;margin:8px 0 0 30px;font-weight:400;font-size:13px}
+#editor .stepMinutes{width:104px;margin:0;padding:5px 8px;font-size:16px}
+.stepHint,#timeSummary{color:var(--muted);font-size:13px}
+.stepHint{margin:4px 0 10px}
+#timeSummary{background:#f5f8ff;padding:10px 12px;border-radius:8px;margin-bottom:16px}
+#timeSummary b{color:var(--blue)}
+#timeSummary p{margin:4px 0 0}

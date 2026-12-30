@@ -88,10 +88,16 @@ def career():
                for key, label, url in records(TASKS / 'career-sources.txt', 3)}
     guides = {}
     for key, instructions, question in records(TASKS / 'career-steps.txt', 3):
-        steps = [part.strip() for part in instructions.split('；')]
+        ids, steps = [], []
+        for part in instructions.split('；'):
+            step_id, _, instruction = part.strip().partition(' ')
+            if not re.fullmatch(re.escape(key) + r'-[0-9]{2,}', step_id) or step_id in ids:
+                raise ValueError(f'求職步驟 ID 無效或重複 {step_id}')
+            ids.append(step_id)
+            steps.append(instruction.strip())
         if key in guides or len(steps) < 3 or not all(steps) or '？' not in question:
             raise ValueError(f'請核對求職步驟、驗收題與重複 ID {key}')
-        guides[key] = dict(steps=steps, question=question)
+        guides[key] = dict(stepIds=ids, steps=steps, question=question)
     stages, tasks, seen = {}, [], set()
     for key, group, hours, topic, goal, action, proof, refs, reading in records(
             TASKS / 'career.txt', 9):
