@@ -45,7 +45,7 @@ async function exercise(browser, width, height, mobile) {
     body: route.request().url().endsWith('/data.js') ? 'window.DATA = {tasks: [], stages: []};'
       : 'window.onhashchange = () => { location.hash = "roadmap"; };'
   }));
-  const assets = new Set(['app.js', 'data.js', 'market.js', 'projects.js', 'style.css', 'market.css']);
+  const assets = new Set(['app.js', 'data.js', 'market.js', 'projects.js', 'style.css', 'market.css', 'activity.css', 'activity.js']);
   page.on('response', response => {
     const url = new URL(response.url());
     if (response.ok() && url.origin === origin && /^\?v=[a-f0-9]{16}$/.test(url.search))
@@ -128,8 +128,35 @@ async function exercise(browser, width, height, mobile) {
   await page.fill('#query', '');
   const legacy = JSON.parse(await read(careerKey));
   delete legacy.progress.AI01.stepProgress;
+  delete legacy.progress.AI01.daily;
   const backup = data => ({name:'career.json', mimeType:'application/json',
     buffer:Buffer.from(JSON.stringify({version:1, path:'career', ...data}))});
+  await importFile(backup(legacy), '已儲存進度');
+  const today = await page.inputValue('#activityDate');
+  const day = offset => new Date(Date.parse(today) + offset * 86400000).toISOString().slice(0,10);
+  assert.equal(await text('#activityToday'), '0');
+  assert.equal(await text('#activityUndated'), '90');
+  await page.click('#activityAdd');
+  await page.fill('#minutes', '');
+  await page.locator('#minutes').pressSequentially('120');
+  assert.equal(await page.inputValue('#logMinutes'), '30');
+  await page.fill('#logDate',day(1));
+  assert.ok(await page.isDisabled('#logMinutes'));
+  await page.fill('#logDate',day(-1));
+  await page.selectOption('#logMode','assign');
+  await page.fill('#logMinutes','45');
+  await page.click('#editor .primary');
+  await page.reload();
+  assert.equal(await text('#activityStreak'),'2');
+  assert.equal(await text('#activityToday'),'30');
+  assert.equal(await text('#activityWeek'),new Date(today).getUTCDay()===1?'30':'75');
+  assert.equal(await text('#activityUndated'),'45');
+  await page.click('[data-date="'+day(-1)+'"]');
+  await page.click('.activityEntry[data-task-id="AI01"]');
+  assert.equal(await page.inputValue('#logMinutes'),'45');
+  await page.fill('#logMinutes','35');
+  await page.click('#editor .primary');
+  assert.equal(JSON.parse(await read(careerKey)).progress.AI01.minutes,110);
   await importFile(backup(legacy), '已儲存進度');
   const first = '[data-step-id="AI01-01"]';
   const second = '[data-step-id="AI01-02"]';

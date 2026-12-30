@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234%22%20height%3D%2234%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m2%2024%2016-9%2016%209-16%209z%22%20fill%3D%22%2383aeff%22/%3E%3Cpath%20d%3D%22m2%2018%2016-9%2016%209-16%209z%22%20fill%3D%22%23487ffa%22%20stroke%3D%22white%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22m2%2012%2016-9%2016%209-16%209z%22%20fill%3D%22%232157df%22%20stroke%3D%22white%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22m11%2012%207-4%207%204%22%20stroke%3D%22white%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
 <title>CloudPath · 轉職地圖</title>
-<link rel="stylesheet" href="style.css?v=affeec61bce17b82">
+<link rel="stylesheet" href="style.css?v=8ea540e9c7c0919d">
 <link rel="stylesheet" href="market.css?v=70ef954a20e47ac8">
+<link rel="stylesheet" href="activity.css?v=f6f623180b0eccb1">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,6 +26,7 @@
 <div id="stepSummary" hidden>已完成 <b id="stepCount">0</b> / <span id="stepTotal"></span> 步 · 步驟用時 <b id="stepsSpent">0</b> 分鐘</div>
 <button id="next"></button></div>
 </div>
+<section id="activity" aria-label="學習統計"></section>
 <section id="projectPanel" class="panel" aria-labelledby="projectTitle" hidden>
 <h2 id="projectTitle">選擇主作品</h2>
 <p>高雄後端／全端職缺優先，年後開始投遞。平日可拆成 2 小時練習，假日用 4–6 小時整合。預估可自行調整，切換作品會保留共通技能進度。</p>
@@ -47,7 +49,13 @@
 </main>
 <dialog id="drawer"><form id="editor">
 <div class="dialogTop"><span id="taskCode"></span><button type="button" aria-label="關閉" data-icon="close" id="closeDrawer"></button></div>
-<h2 id="taskName"></h2><div id="detail"></div>
+<h2 id="taskName"></h2><section class="dailyLog">
+<div class="dailyFields"><label>學習日（台灣）<input type="date" id="logDate" required></label>
+<label>當日累計分鐘<input id="logMinutes" type="number" min="0" max="999999" required step="1" inputmode="numeric"></label></div>
+<label>時間記錄方式<select id="logMode"><option value="add">同步調整任務總分鐘</option><option value="assign">分配既有時間，總分鐘不變</option></select></label>
+<p id="logHint" aria-live="polite"></p>
+</section>
+<div id="detail"></div>
 <div class="inputs"><label>任務狀態<select id="state"></select></label><label id="estimateLabel" hidden>預估小時<input id="estimate" type="number" min="0" max="9999" step="0.01"></label><label><span id="minutesLabel">實際分鐘</span><input id="minutes" type="number" min="0" step="1" max="999999" required></label></div>
 <div id="timeSummary" hidden>
 <div aria-live="polite">步驟 <b id="stepMinutesTotal">0</b> 分鐘 ＋ 其他分鐘 ＝ 本任務 <b id="taskMinutes">0</b> 分鐘</div>
@@ -60,5 +68,6 @@
 <script src="data.js?v=c851afef83e63e64"></script>
 <script src="market.js?v=ac3b345e7d720510"></script>
 <script src="projects.js?v=7c936d3966ee8bdc"></script>
-<script src="app.js?v=566b75696d2551dc"></script>
+<script src="activity.js?v=da397bacea2b8039"></script>
+<script src="app.js?v=6281ecf8f181f043"></script>
 </body></html>

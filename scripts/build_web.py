@@ -133,7 +133,8 @@ def main():
 
     # Keep old Pages cache entries from mixing scripts and data across releases.
     updated = html
-    for name in ('app.js', 'data.js', 'market.js', 'projects.js', 'style.css', 'market.css'):
+    for name in ('app.js', 'data.js', 'market.js', 'projects.js', 'style.css', 'market.css',
+                 'activity.js', 'activity.css'):
         source = content if name == OUTPUT.name else index.with_name(name).read_text(encoding='utf8')
         digest = hashlib.sha256(source.encode('utf8')).hexdigest()[:16]
         attr = 'src' if name.endswith('.js') else 'href'
