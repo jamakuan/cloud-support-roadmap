@@ -39,7 +39,21 @@ async function exercise(browser, width, height, mobile) {
       return !document.querySelector('#file').value && !toast.hidden && toast.textContent === message;
     }, expected);
   }
+  // Simulate a returning visitor whose unversioned scripts predate the AI route.
+  await page.route(/\/(app|data)\.js$/, route => route.fulfill({
+    contentType: 'application/javascript',
+    body: route.request().url().endsWith('/data.js') ? 'window.DATA = {tasks: [], stages: []};'
+      : 'window.onhashchange = () => { location.hash = "roadmap"; };'
+  }));
+  const assets = new Set(['app.js', 'data.js', 'market.js', 'projects.js', 'style.css', 'market.css']);
+  page.on('response', response => {
+    const url = new URL(response.url());
+    if (response.ok() && url.origin === origin && /^\?v=[a-f0-9]{16}$/.test(url.search))
+      assets.delete(url.pathname.slice(1));
+  });
   await page.goto(origin + '/#roadmap');
+  assert.deepEqual([...assets], [], 'Missing versioned assets: ' + [...assets].join(', '));
+  assert.ok(await page.isHidden('#projectPanel'));
   await page.click('[data-id="L01"] button');
   await page.selectOption('#state', '進行中');
   await page.fill('#minutes', '15');
@@ -51,6 +65,8 @@ async function exercise(browser, width, height, mobile) {
 
   await page.click('nav a[href="#career"]');
   await page.waitForSelector('#projectPanel');
+  assert.equal(new URL(page.url()).hash, '#career');
+  assert.equal(await text('#total'), '35');
   assert.equal(await text('#count'), '0');
   assert.equal(await text('#spent'), '0');
   assert.equal(await page.locator('#choices button').count(), 6);
