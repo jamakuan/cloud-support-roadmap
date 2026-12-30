@@ -5,6 +5,7 @@ import json
 import re
 import runpy
 from pathlib import Path
+from lessons import enrich
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,6 +128,7 @@ def main():
     stages, tasks = curriculum()
     jobs, cases = market()
     data = dict(stages=stages, tasks=tasks, jobs=jobs, cases=cases, career=career())
+    materials = list(enrich(data["career"], ROOT, checked))
     content = 'window.DATA=' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
     index = OUTPUT.with_name('index.html')
     html = index.read_text(encoding='utf8')
@@ -142,11 +144,11 @@ def main():
         updated, count = re.subn(pattern, f'{attr}="{name}?v={digest}"', updated)
         if count != 1:
             raise ValueError(f'index.html 必須引用一次 {name}，找到 {count} 次')
-    for path, expected in [(OUTPUT, content), (index, updated)]:
+    for path, expected in [(OUTPUT, content), (index, updated), *materials]:
         if path.exists() and path.read_text(encoding='utf8') == expected:
             continue
         if args.check:
-            raise SystemExit(f'請執行 python3 scripts/build_web.py 更新 docs/{path.name}')
+            raise SystemExit(f'請執行 python3 scripts/build_web.py 更新 {path.relative_to(ROOT)}')
         path.write_text(expected, encoding='utf8')
     print({key: len(value) for key, value in data.items() if key != 'career'},
           'career tasks:', len(data['career']['tasks']))

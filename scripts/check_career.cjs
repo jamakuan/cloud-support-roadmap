@@ -76,6 +76,14 @@ async function exercise(browser, width, height, mobile) {
     await choice.click();
     assert.equal(await choice.getAttribute('aria-pressed'), 'true');
     briefs.add(await text('#brief'));
+    const lessons = await page.evaluate(() => DATA.career.tasks.filter(t=>t.lesson));
+    for (const task of lessons) {
+      await page.fill('#query',task.id);
+      await page.click('[data-id="' + task.id + '"] button');
+      assert.ok((await text('.lesson')).includes(task.lesson.cases[id]));
+      await page.click('#closeDrawer');
+    }
+    await page.fill('#query','');
     await layout();
     await page.click('[data-id="AI01"] button');
     const name = (await choice.locator('strong').textContent()).slice(4);
@@ -106,8 +114,13 @@ async function exercise(browser, width, height, mobile) {
   await page.click('#closeDrawer');
   const guides = await page.evaluate(() => window.DATA.career.tasks);
   assert.equal(guides.length, 35);
-  assert.equal(new Set(guides.flatMap(t => t.stepIds)).size, 144);
-  assert.equal(await text('#stepTotal'), '144');
+  const ids = guides.flatMap(t => t.stepIds);
+  assert.equal(new Set(ids).size, ids.length);
+  const oldIds = (await fs.readFile(__dirname + '/../tasks/career-steps.txt', 'utf8')).match(/AI[0-9]+-[0-9]+/g);
+  assert.equal(oldIds.length, 144);
+  for (const id of oldIds) assert.ok(ids.includes(id), id);
+  assert.equal(guides.filter(t => t.lesson).length, 35);
+  assert.equal(await text('#stepTotal'), String(ids.length));
   for (const task of guides) {
     await page.fill('#query', task.id);
     await page.click('[data-id="' + task.id + '"] button');
@@ -117,6 +130,16 @@ async function exercise(browser, width, height, mobile) {
     assert.equal(await page.locator('#detail .stepDone').count(), task.steps.length);
     assert.equal(await page.locator('#detail .stepMinutes').count(), task.steps.length);
     assert.ok((await text('#detail')).includes(task.question));
+    if (task.lesson) {
+      assert.equal(await text('.lesson code'), task.lesson.code);
+      assert.deepEqual(await page.locator('.stepTag').allTextContents(),task.tags.map(tag => tag.label));
+      assert.equal(await page.isVisible('.lesson code'),task.id !== 'AI35');
+      await page.click('.lesson summary');
+      assert.ok(await page.isVisible('.lesson code'));
+      assert.ok(await page.isVisible('.lesson details[open]'));
+      await page.click('.phaseExam summary');
+      assert.ok((await text('.phaseExam')).includes(task.lesson.final));
+    } else assert.equal(await page.locator('.lesson').count(),0);
     assert.equal(await page.locator('#detail a').count(), task.refs.length);
     await layout();
     await page.click('#closeDrawer');
@@ -131,6 +154,17 @@ async function exercise(browser, width, height, mobile) {
   delete legacy.progress.AI01.daily;
   const backup = data => ({name:'career.json', mimeType:'application/json',
     buffer:Buffer.from(JSON.stringify({version:1, path:'career', ...data}))});
+  // A v1 backup from before lesson expansion contains only the original step IDs.
+  const prior = {project:'F', progress:{}};
+  for (const t of guides) {
+    const original = oldIds.filter(id => id.startsWith(t.id + '-'));
+    prior.progress[t.id] = {state:'進行中', minutes:original.length, note:t.id,
+      stepProgress:Object.fromEntries(original.map(id=>[id,{done:true,minutes:1}]))};
+  }
+  await importFile(backup(prior), '已儲存進度');
+  await page.reload();
+  assert.equal(await text('#stepCount'), '144');
+  assert.deepEqual(JSON.parse(await read(careerKey)),prior);
   await importFile(backup(legacy), '已儲存進度');
   const today = await page.inputValue('#activityDate');
   const day = offset => new Date(Date.parse(today) + offset * 86400000).toISOString().slice(0,10);

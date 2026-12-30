@@ -1,0 +1,232 @@
+{
+  "AI01": {
+    "before": "會建立資料夾即可。先準備 Python 3.10 以上、Git 與文字編輯器。以下指令使用 Linux 或 WSL。",
+    "lesson": "終端機會從目前目錄尋找相對路徑。先用 pwd 和 ls 確認位置。虛擬環境隔離套件，Git 記錄程式。git add 只暫存當下的內容，之後的修改留在工作目錄。 例如 count = 2 是整數，name = \"工單\" 是字串，print(f\"{name} 共 {count} 筆\") 會印出「工單 共 2 筆」。",
+    "code": "from pathlib import Path\nimport sys\n\nprint(Path.cwd().name)\nprint(sys.prefix != sys.base_prefix)",
+    "explain": "第一行輸出所在資料夾名稱。第二行比較執行中的 Python 與基底環境，使用 venv 時預期得到 True。試著從上一層啟動同一支程式，預測哪一行會變。",
+    "extra": [
+      [
+        "06",
+        "閱讀",
+        "用 pwd、ls -a、cd 找到練習目錄，將範例存成 where.py，比較 python3 與 .venv/bin/python 的輸出。"
+      ],
+      [
+        "07",
+        "手寫",
+        "用變數保存一筆編號、名稱與整數數量，以 f-string 印出摘要。使用 .venv/bin/python -m pip --version 確認套件路徑。"
+      ],
+      [
+        "08",
+        "手繪",
+        "畫工作目錄、暫存區、提交紀錄三格。標上 git add 和 git commit 的方向。"
+      ],
+      [
+        "09",
+        "協作",
+        "請 AI 扮演首次下載者，找出 README 遺漏的指令。自行驗證後草擬 GitHub PR 說明，僅保留本機草稿。"
+      ],
+      [
+        "10",
+        "除錯",
+        "從上一層目錄啟動 where.py，分別記錄找不到腳本和直譯器選錯時的症狀。改用正確相對路徑重試。"
+      ]
+    ],
+    "order": [
+      "01",
+      "02",
+      "06",
+      "10",
+      "07",
+      "03",
+      "04",
+      "08",
+      "05",
+      "09"
+    ],
+    "cases": [
+      "列出一張報修單與設備編號",
+      "印出訂單編號與品項數",
+      "列出文件代碼與版本",
+      "印出客服單號與優先序",
+      "列出請購單號與金額",
+      "顯示事故編號與嚴重度"
+    ],
+    "interview": "為何不提交 .venv？換一台機器時，哪些檔案足以重建環境？",
+    "evidence": "附 README、提交短碼、重建指令及兩種 diff 的差異。換目錄可執行且能指出直譯器位置才通過。",
+    "modes": [
+      "閱讀",
+      "手寫",
+      "手寫",
+      "手寫",
+      "驗收"
+    ],
+    "refs": [
+      [
+        "Python · Path.cwd，確認目前路徑",
+        "https://docs.python.org/3/library/pathlib.html#pathlib.Path.cwd"
+      ]
+    ]
+  },
+  "AI02": {
+    "before": "能從終端機執行 main.py，會修改變數並讀懂輸出。",
+    "lesson": "list 保留順序和重複值，set 用來查是否看過，tuple 適合固定欄位的組合，dict 用 ID 找一筆資料。先手算每一輪，再動手寫。型別提示方便閱讀，輸入仍要自行驗證。 def 宣告函式，for 每輪取一組編號和狀態，if 只執行符合條件的縮排區塊。return 放在迴圈外，才能處理所有資料。",
+    "code": "def first_open(rows: list[tuple[str, str]]) -> list[str]:\n    seen = set()\n    result = []\n    for key, state in rows:\n        if state == 'open' and key not in seen:\n            result.append(key)\n            seen.add(key)\n    return result\n\nprint(first_open([('A','closed'), ('B','open'), ('A','open'), ('B','open')]))",
+    "explain": "只在符合 open 時才記住 ID，所以 A 的第一筆不會擋掉後面的有效紀錄。結果應為 ['B', 'A']。每筆只掃一次，集合查找平均為常數時間，整體平均 O(n)，額外空間 O(k)，k 為符合條件的不同 ID 數。",
+    "extra": [
+      [
+        "05",
+        "閱讀",
+        "逐行追蹤範例，寫出每輪 key、state、seen、result，再執行核對。"
+      ],
+      [
+        "06",
+        "手繪",
+        "畫出讀下一筆、比對狀態、判斷重複、加入結果、回到迴圈與結束的路徑。"
+      ],
+      [
+        "07",
+        "手寫",
+        "關閉範例與 AI，改寫成依指定狀態篩選的函式。自行測試空清單、全重複及先關閉後開啟。"
+      ],
+      [
+        "08",
+        "除錯",
+        "在練習副本把 seen.add 移到 if 前，將副本存成 debug_rows.py，執行 python3 -m pdb debug_rows.py。用 n 到 print 呼叫那行，再用 s 進入 first_open。用 n 執行到 seen 建立後，以 p seen 逐輪檢查並修正。"
+      ],
+      [
+        "09",
+        "協作",
+        "請 AI 將一筆紀錄改寫成 dataclass。指出屬性與方法的差異，自己寫一個結案方法，驗證重複結案不改資料。"
+      ],
+      [
+        "10",
+        "驗收",
+        "獨立處理未知狀態並證明錯誤輸入未寫入。比較用 list 和 set 去重的查找成本。"
+      ],
+      [
+        "11",
+        "手寫",
+        "先用紙筆列出三筆 (編號, 狀態)，再用 for 迴圈和 if 算出各狀態筆數。加入未知編號後，區分查不到和數量為零。"
+      ]
+    ],
+    "order": [
+      "01",
+      "11",
+      "05",
+      "06",
+      "07",
+      "08",
+      "02",
+      "03",
+      "04",
+      "09",
+      "10"
+    ],
+    "cases": [
+      "按設備查未結案工單，同設備可有多張單",
+      "按訂單號拒絕重複新增，查待出貨清單",
+      "用文件代碼與版本組成鍵，同文件允許不同版",
+      "按客服單號去重，查未回覆清單",
+      "按請購單號查待審資料，拒絕負金額",
+      "按事件 ID 去重，列出未復原事故"
+    ],
+    "interview": "同設備第二次報修會被去重嗎？說清楚選哪個欄位當鍵，以及換成 list 後的成本。",
+    "evidence": "附手繪圖、CRUD 程式、三組輸入與實際輸出、一次除錯紀錄。換一組資料仍能保序、拒絕重複新增且不覆寫原值。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "手寫",
+      "驗收"
+    ],
+    "refs": [
+      [
+        "Python · Control Flow，迴圈與函式",
+        "https://docs.python.org/3/tutorial/controlflow.html"
+      ],
+      [
+        "Python · Classes，實例與方法",
+        "https://docs.python.org/3/tutorial/classes.html"
+      ],
+      [
+        "Python · pdb，逐行除錯",
+        "https://docs.python.org/3/library/pdb.html"
+      ]
+    ]
+  },
+  "AI03": {
+    "before": "能用函式管理多筆資料，知道空集合和無效資料的差別。",
+    "lesson": "把終端機互動放在 main.py，讀寫放在 storage.py。只在檔案不存在時當成首次啟動。語法正確的 JSON 也可能有錯誤結構，寫入前要檢查。",
+    "code": "import json\nfrom pathlib import Path\n\ndef load(path: Path) -> dict:\n    try:\n        data = json.loads(path.read_text(encoding='utf-8'))\n    except FileNotFoundError:\n        return {}\n    if not isinstance(data, dict):\n        raise ValueError('預期以 ID 為鍵的物件')\n    return data\n\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    file = Path(folder) / \"records.json\"\n    print(load(file))\n    file.write_text('{\"A\": \"open\"}', encoding=\"utf-8\")\n    print(load(file))\n    file.write_text(\"[]\", encoding=\"utf-8\")\n    try:\n        load(file)\n    except ValueError as exc:\n        print(exc)",
+    "explain": "這段只負責讀取和確認最外層型別。JSONDecodeError 會傳到呼叫端，CLI 應提示原因並結束，不能接著儲存。先捕捉 JSONDecodeError 再處理較廣的 ValueError。 預期依序看到空字典、含 A 的字典與型別錯誤提示。",
+    "extra": [
+      [
+        "05",
+        "閱讀",
+        "比較缺檔、空檔、{}、[] 的執行結果，指出哪兩種會回傳空字典。"
+      ],
+      [
+        "06",
+        "手繪",
+        "畫出讀取、解析、驗證、修改、儲存的流程，圈出禁止寫入的分支。"
+      ],
+      [
+        "07",
+        "手寫",
+        "自己寫 save，使用 json.dumps、ensure_ascii=False 和 UTF-8。讀回時逐筆檢查必要欄位及狀態。"
+      ],
+      [
+        "08",
+        "除錯",
+        "把測試副本換成合法 JSON 但缺狀態的紀錄，確認顯示原因，檔案內容不變。"
+      ],
+      [
+        "09",
+        "面試",
+        "解釋為什麼廣泛捕捉所有例外後回傳空字典可能造成資料遺失，列出重現與修復證據。"
+      ],
+      [
+        "10",
+        "選修",
+        "在練習目錄把寫入拆成同目錄暫存檔與 Path.replace。模擬替換前失敗，比較舊檔內容並說明此做法的限制。"
+      ]
+    ],
+    "order": [
+      "01",
+      "05",
+      "06",
+      "02",
+      "07",
+      "03",
+      "04",
+      "08",
+      "09",
+      "10"
+    ],
+    "cases": [
+      "重啟後查回同設備兩張工單",
+      "重啟後比對待出貨數量",
+      "重載後同文件兩個版本都存在",
+      "重載後保留中文對話摘要",
+      "重載後比對金額和核准狀態",
+      "重啟後區分已復原與未復原事故"
+    ],
+    "interview": "讀到空檔、缺檔和權限不足，哪些情況可以建立新資料？如何證明沒有誤寫？",
+    "evidence": "附重啟前後輸出、損壞測試副本的位元組比較及錯誤訊息。語法或欄位錯誤時必須停止寫入。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "驗收",
+      "除錯"
+    ],
+    "refs": [
+      [
+        "Python · Errors and Exceptions，例外處理",
+        "https://docs.python.org/3/tutorial/errors.html"
+      ],
+      [
+        "Python · Path.replace，替換檔案",
+        "https://docs.python.org/3/library/pathlib.html#pathlib.Path.replace"
+      ]
+    ]
+  }
+}

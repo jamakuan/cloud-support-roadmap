@@ -23,9 +23,9 @@ ci|GitHub Actions · Building and testing Python · Using a Python workflow temp
 docker|Docker Compose · Quickstart · Step 2，定義並啟動服務|https://docs.docker.com/compose/gettingstarted/
 backup|PostgreSQL 17 · SQL Dump · §25.1.1 Restoring the Dump，還原空庫|https://www.postgresql.org/docs/17/backup-dump.html
 readme|GitHub Docs · About READMEs · About READMEs，交代使用與啟動步驟|https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
-jobs|104 高雄後端職缺 · 核對工作內容與年資 · 動態職缺樣本，記下查詢日期與單筆網址|https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016
+jobs|104 高雄後端職缺（動態頁待人工確認） · 核對工作內容與年資 · 動態職缺樣本，記下查詢日期與單筆網址|https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016
 middleware|FastAPI Tutorial · Middleware · Before and after the response，記錄耗時|https://fastapi.tiangolo.com/tutorial/middleware/
-stream|Transformers · Utilities for generation · Streamers · TextIteratorStreamer，分段取得輸出|https://huggingface.co/docs/transformers/internal/generation_utils#streamers
+stream|Transformers · Utilities for generation · Streamers · TextIteratorStreamer，分段取得輸出|https://huggingface.co/docs/transformers/internal/generation_utils#transformers.TextIteratorStreamer
 https|Nginx · Configuring HTTPS servers · SSL certificate chains，檢查憑證鏈|https://nginx.org/en/docs/http/configuring_https_servers.html
 venv|Python 3 · venv · Creating virtual environments，隔離套件|https://docs.python.org/3/library/venv.html
 migration|Alembic · Tutorial · Creating an Environment，建立遷移目錄|https://alembic.sqlalchemy.org/en/latest/tutorial.html

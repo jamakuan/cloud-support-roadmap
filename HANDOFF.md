@@ -6,6 +6,12 @@
 
 新增 AI01–AI35。維護 [任務資料](tasks/career.txt) 時依序填 ID、階段編號與名稱、預估小時、主題、目標、最低實作、驗收、來源鍵與延伸用途，以直線分隔。保留 ID，新增來源對照見 [career-sources](tasks/career-sources.txt)。[逐步練習與驗收題](tasks/career-steps.txt)每列填相同 ID、以全形分號分隔的操作（每步以 AI01-01 這類固定 ID 加空格開頭，移動或改字保留原 ID，新步驟用未用過的 ID，不得重編或重用）、獨立驗收題。2026-12-30 核對核心來源的章節或指令與用途，未固定版號的官方文件以當日線上版為準。104 為動態職缺樣本，延伸閱讀另標待查。修改後依 README 重新產生資料。階段順序對應 docs/projects.js 每題十個練習。
 
+十個階段 AI01–AI35 在 [tasks/lessons](tasks/lessons) 補充教學資料。用 Python 3.10 以上執行 `python3 scripts/build_web.py`，再跑 `python3 scripts/build_web.py --check`。網站、教材、Epic 和 Issue 範本一起產生，實際追蹤見 [#53](https://github.com/jamakuan/cloud-support-roadmap/issues/53) 與 #54–#63。更新教材時保留遠端已勾選的進度，請勿直接修改 [tasks/career](tasks/career) 下的產物。每個階段的驗收題放在 `scripts/lessons.py` 的 FINALS。
+
+- `modes` 對應原始步驟順序，`extra` 用未使用過的尾碼、模式、步驟內容新增練習。只在 `order` 調整呈現順序。
+- `cases` 依 A–F 各寫一題，`refs` 填文件名稱、用途和 HTTPS 連結。更新範例時用獨立環境執行，SQL 只在可拋棄的練習庫測試。
+- 2026-12-30 第一批本機驗證涵蓋六段 Python、四段 PostgreSQL、雙連線隔離與鎖、34 筆核心參考連結。練習和驗收狀態保留給學習者填寫。
+
 靜態網站以 cloudpath-career-v1 保存本機進度。[後端同步設計](backend/README.md)已整理，尚未實作或部署。後續先依第 0 階段驗證兩條路線的舊資料往返，確認身分提供者、站台來源與費用後再規劃上線。這次沒有替學習者登記時數或通過任務。
 
 ## 本輪已交付

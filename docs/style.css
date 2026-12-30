@@ -209,3 +209,10 @@ h1{font-size:clamp(19px,5.6vw,24px)}
 #logHint{font-size:13px;margin:10px 0 0;color:var(--muted)}
 #logHint.error{color:#b42318}
 @media(max-width:380px){.dailyFields{grid-template-columns:1fr}}
+
+/* AI 求職教材 */
+.lesson{margin:16px 0;padding:1px 16px 14px;background:#eff6ff;border-left:3px solid var(--blue);border-radius:8px}
+.lesson pre{background:#132540;color:#f1f7ff;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace}
+.lesson summary,.phaseExam summary{color:#184f99;cursor:pointer;font-weight:650;padding:6px 0}
+.phaseExam{margin-top:14px}
+.stepTag{display:inline-block;background:#e7f4f1;color:#125845;border-radius:5px;margin-left:8px;padding:1px 6px;font-size:12px}

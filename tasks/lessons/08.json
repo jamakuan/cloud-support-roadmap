@@ -1,0 +1,230 @@
+{
+  "AI26": {
+    "before": "準備 AI13 的合法轉換表。在作品的虛擬環境安裝 pytest。將下例存成 test_rules.py，可以直接執行，也能用 python -m pytest -q test_rules.py 收集兩個測試。",
+    "lesson": "單元測試先隔離一條規則。準備輸入、執行一次動作、核對輸出及副作用。即使狀態沒有改變，也可能多寫一筆歷程，因此要一起斷言狀態和事件數。先用可讀的測試名稱描述業務結果，再抽出重複的部分。",
+    "code": "def transition(state: str, target: str) -> tuple[str, int]:\n    allowed = {\"new\": \"working\", \"working\": \"done\"}\n    return (target, 1) if allowed.get(state) == target else (state, 0)\n\n\ndef test_start() -> None:\n    assert transition(\"new\", \"working\") == (\"working\", 1)\n\n\ndef test_skip() -> None:\n    assert transition(\"new\", \"done\") == (\"new\", 0)\n\n\nif __name__ == \"__main__\":\n    test_start()\n    test_skip()\n    print(\"兩個案例通過\")",
+    "explain": "第一題允許開始處理，第二題拒絕跳步。函式回傳的是預期新增的事件數，尚未寫入資料庫。用 pytest 跑這個檔案時，測試收集器會直接呼叫兩個 test_ 函式。資料庫究竟寫了幾筆交給下一個整合實驗確認。",
+    "extra": [
+      [
+        "05",
+        "閱讀",
+        "先用紙筆計算兩個測試的回傳值，在每個案例旁標出準備、執行和斷言的位置。"
+      ],
+      [
+        "06",
+        "手寫",
+        "將兩個案例改成參數化測試，每列附一個可辨識的 id，例如 skip-to-done。用 -k 選跑其中一列。"
+      ],
+      [
+        "07",
+        "手繪",
+        "在轉換圖上標記哪些箭頭已有測試。為已結案再結案與未知狀態各補一列，預期都不新增事件。"
+      ],
+      [
+        "08",
+        "協作",
+        "把模擬規則交給 AI 提議邊界值，自己挑一個未涵蓋的案例，先預測再執行。"
+      ],
+      [
+        "09",
+        "驗收",
+        "只把失敗案例的事件數改成錯誤值，確認即使狀態相同，斷言仍會失敗，再還原重跑。"
+      ],
+      [
+        "10",
+        "面試",
+        "解釋同一個動作重送與不同請求跳步的差異，說明純函式測試還缺少哪些持久化證據。"
+      ]
+    ],
+    "order": [
+      "05",
+      "01",
+      "02",
+      "06",
+      "07",
+      "08",
+      "03",
+      "04",
+      "09",
+      "10"
+    ],
+    "cases": [
+      "待派工不能直接驗收，已驗收的工單不新增事件。",
+      "同一筆預留重複取消，只有第一次可釋放庫存。",
+      "區分草稿、已核准與已撤銷三種可見性。",
+      "已接手的工單不能再由另一名客服直接領取。",
+      "測試簽核門檻前後各一分與剛好等於門檻的結果。",
+      "同一事故重複收到復原訊號，只建立一次結案事件。"
+    ],
+    "interview": "如果測試照抄實作中的判斷式，哪一類錯誤可能一直通過？如何從規格獨立推導預期值？",
+    "evidence": "附測試表、失敗節點名稱、預期與實際差值、修復後輸出。關閉範例後能新增一個會抓到重複事件的測試。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "除錯",
+      "驗收"
+    ],
+    "refs": [
+      [
+        "pytest · How to write and report assertions，從 assert 差異定位失敗",
+        "https://docs.pytest.org/en/stable/how-to/assert.html"
+      ]
+    ]
+  },
+  "AI27": {
+    "before": "能寫 pytest 測試並啟動隔離的練習 API 和資料庫。下例只需 Python 標準函式庫，存成 test_fallback.py。瀏覽器練習使用另備妥的本機 Playwright 測試專案。",
+    "lesson": "Fixture 準備資料並在結束後清理。整合測試透過真正的 API 和練習庫驗證交易，外部模型則以可預測的替身模擬。端到端測試從瀏覽器執行一條重要流程；先重現一個錯誤，再把它留下來當成回歸案例。",
+    "code": "from unittest.mock import Mock\n\n\ndef summary(model):\n    try:\n        result = model(\"模擬資料\")\n    except TimeoutError:\n        return \"改由人工填寫\"\n    if not isinstance(result, dict):\n        return \"格式有誤\"\n    text = result.get(\"summary\")\n    return text.strip() if isinstance(text, str) and text.strip() else \"格式有誤\"\n\n\ndef test_fallback():\n    model = Mock(side_effect=[TimeoutError(), {}, {\"summary\": \" 完成 \"}])\n    assert summary(model) == \"改由人工填寫\"\n    assert summary(model) == \"格式有誤\"\n    assert summary(model) == \"完成\"\n    assert model.call_count == 3\n\n\nif __name__ == \"__main__\":\n    test_fallback()\n    print(\"三種模型回應皆符合預期\")",
+    "explain": "Mock 每次被呼叫時依序拋出例外、回傳空物件及有效摘要。驗證呼叫次數能發現額外重試。這只能證明應用程式如何處理回應，效果好壞還要回到 AI22 的固定題庫評估。",
+    "extra": [
+      [
+        "05",
+        "手繪",
+        "把瀏覽器、API、測試資料庫和模型畫在同一張圖，標出每種測試使用的真實元件與替身。"
+      ],
+      [
+        "06",
+        "閱讀",
+        "用直接執行和 pytest 各跑一次範例。將第二次回應換成空白字串的摘要，驗證仍顯示格式錯誤。"
+      ],
+      [
+        "07",
+        "手寫",
+        "讓 fixture 在連線前檢查預期的本機測試庫名稱，設定不符就停止。用 yield 後的清理步驟確認兩次執行起點一致。"
+      ],
+      [
+        "08",
+        "手寫",
+        "在 Playwright 以 getByRole 找到新增按鈕，填寫模擬紀錄並送出，以可見文字斷言結果。重整後再確認只剩一筆相同 ID。"
+      ],
+      [
+        "09",
+        "協作",
+        "請 AI 根據匿名的失敗輸出提議最短重現步驟。自己移除不相關輸入，保留修復前失敗、修復後通過的回歸測試。"
+      ],
+      [
+        "10",
+        "選修",
+        "以兩個隔離瀏覽器 context 同時登入不同角色，核對同一頁面的可見資料範圍，不共用登入狀態。"
+      ]
+    ],
+    "order": [
+      "05",
+      "06",
+      "07",
+      "01",
+      "02",
+      "03",
+      "08",
+      "09",
+      "04",
+      "10"
+    ],
+    "cases": [
+      "模擬領料事件寫入失敗，直接查表確認庫存及工單狀態都回滾。",
+      "重播取消事件，確認庫存只增加一次且清單重整後一致。",
+      "以兩間公司同名文件測試查詢與引用隔離。",
+      "用兩個登入情境同時接單，最終資料庫只有一位負責人。",
+      "核准後改版報價，畫面與資料庫都應恢復待審。",
+      "回放重複、延遲及亂序事件，檢查事故數與復原時間。"
+    ],
+    "interview": "當 UI 已顯示錯誤，為何還要從另一連線檢查資料？如果只 mock 掉資料庫，哪個重要性質就驗不到？",
+    "evidence": "附隔離設定、重跑兩次的結果、主表和事件表比對、瀏覽器流程證據。測試期間不接觸正式資料或付費模型。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "手寫",
+      "驗收"
+    ],
+    "refs": [
+      [
+        "pytest · Yield fixtures，處理測試資料生命週期",
+        "https://docs.pytest.org/en/stable/how-to/fixtures.html"
+      ],
+      [
+        "Playwright · Locators · Locate by role，依可存取角色定位操作",
+        "https://playwright.dev/docs/locators"
+      ]
+    ]
+  },
+  "AI28": {
+    "before": "已有可離線重跑的測試與練習分支。準備 Python 3.10 以上、Ruff、mypy 和 pytest。範例存成 test_label.py。本機可以先完成三項檢查，遠端工作流程限獲授權的練習儲存庫。",
+    "lesson": "持續整合把審查拆成可重現的檢查。Ruff 找常見程式問題，mypy 檢查型別契約，pytest 驗證行為。重構時先用測試固定可觀察的結果，再提取函式及改善命名。人工審查還要確認需求、資料範圍和錯誤處理。",
+    "code": "def label(count: int) -> str:\n    if count < 0:\n        raise ValueError(\"數量不可為負\")\n    return \"無待辦\" if count == 0 else f\"待辦 {count} 筆\"\n\n\ndef test_label() -> None:\n    assert label(0) == \"無待辦\"\n    assert label(2) == \"待辦 2 筆\"\n\n\nif __name__ == \"__main__\":\n    test_label()\n    print(label(2))",
+    "explain": "輸出為待辦 2 筆。把呼叫暫時改成 label(\"2\") 時，型別檢查能指出參數錯誤；改成 label(3) 卻還期待兩筆，型別仍正確，行為測試才會失敗。範例未測負數，請自己補足。",
+    "extra": [
+      [
+        "05",
+        "閱讀",
+        "先執行 ruff check test_label.py、mypy --strict test_label.py、python -m pytest -q test_label.py，逐一記錄結束碼。"
+      ],
+      [
+        "06",
+        "手寫",
+        "在檔案頂端加入 import pytest，新增 def test_negative() -> None:，在函式內用 with pytest.raises(ValueError): 包住 label(-1)。重構判斷但保留既有輸出，再跑三項檢查。"
+      ],
+      [
+        "07",
+        "協作",
+        "請 AI 對去識別化的範例提出一份重構。以負數、零、正數逐一審查差異，記錄一項採納或拒絕理由。"
+      ],
+      [
+        "08",
+        "手繪",
+        "畫出 PR 觸發、安裝、靜態分析、型別檢查、測試與報告，註明前一步失敗時哪些步驟會跳過。"
+      ],
+      [
+        "09",
+        "除錯",
+        "在本機練習分支分別加入錯誤型別和錯誤預期值。每次只改一處，找出最先發現問題的工具再還原。"
+      ],
+      [
+        "10",
+        "驗收",
+        "換一個乾淨環境依鎖定檔安裝，依 CI 相同順序重跑。將尚未執行的檢查標為未執行，分開記錄本機與遠端結果。"
+      ]
+    ],
+    "order": [
+      "05",
+      "06",
+      "07",
+      "08",
+      "01",
+      "02",
+      "09",
+      "03",
+      "04",
+      "10"
+    ],
+    "cases": [
+      "將驗收權限判斷抽成函式，驗證非主管仍不能結案。",
+      "審查 AI 建議中可能重複釋放預留量的分支，補回歸案例。",
+      "把部門條件提取為可測試函式，確認不同公司的同名文件不混用。",
+      "為客服接單條件補型別，讓未指派狀態也有測試。",
+      "重構含稅計算，核對小數精度與邊界金額。",
+      "重構告警合併函式，驗證復原後的新事件能另立事故。"
+    ],
+    "interview": "若 CI 全綠但 AI 建議取消部門條件，會如何審查及補測？為什麼工作流程只需要讀取程式碼？",
+    "evidence": "附本機三項檢查、授權練習 PR 的工作紀錄和一則具體審查意見。能指出失敗行、修復理由、未涵蓋的情境及重跑結果。",
+    "modes": [
+      "手寫",
+      "手寫",
+      "除錯",
+      "驗收"
+    ],
+    "refs": [
+      [
+        "Ruff · The Ruff Linter · ruff check，檢查指定檔案",
+        "https://docs.astral.sh/ruff/linter/"
+      ],
+      [
+        "mypy · Installing and running mypy，核對型別",
+        "https://mypy.readthedocs.io/en/stable/getting_started.html"
+      ],
+      [
+        "GitHub Actions · Workflow syntax · permissions，限制工作權限",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      ]
+    ]
+  }
+}
