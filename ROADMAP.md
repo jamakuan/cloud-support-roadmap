@@ -1,5 +1,13 @@
 # 動態 Roadmap
 
+## 高雄 AI 後端與全端求職
+
+[共通任務](tasks/career.txt)搭配[六題作品情境](docs/projects.js)。選一個主題，用同一份模擬資料從 CLI、API、資料庫、權限、前端一路做到 AI 評估、併發、測試、部署與面試。平日可分段練習，假日整合。預估只供拆分工作，沒有固定總時數或截止日。
+
+年後投遞前可先做 AI32 核對高雄職缺。核心流程能展示、權限與資料一致性有測試、AI 回答有評估、其他人能依文件啟動時，就可用 AI33–AI35 準備投遞。每兩週依面試回饋調整待辦。正式紀錄沿用 PROGRESS 與 labs，以 AI 編號辨識。
+
+## Cloud Support
+
 初始預算 540 小時；不以時數判定能力。每項任務須具備主題、目標、最低實作、驗收、核心參考、延伸閱讀。未核實的指定章節標記待查，不假裝已查證。
 
 | 階段 | 預算 | 技能 |
@@ -13,16 +21,8 @@
 | SAA | 70h | 安全、韌性、效能、成本、架構整合 |
 | 求職 | 40h | 履歷、英文工單、面試、投遞 |
 
-## 第一週初始任務
+## 第一週與後續
 
-| ID | 主題 | 目標 | 最低實作 | 驗收 | 核心參考（入口，指定段落待核實） | 延伸閱讀 |
-|---|---|---|---|---|---|---|
-| L01 | Ubuntu VM | 建立可重建環境 | 建立 VM、安裝、登入、重啟、關機 | 參考文件獨立重建並解釋主機、VM、OS 關係 | [Ubuntu Server](https://documentation.ubuntu.com/server/) | Hypervisor、快照 |
-| L02 | SSH | 遠端登入 | 安裝 SSH server、連線 | 獨立登入並定位連線失敗 | Ubuntu Server 文件 | SSH 金鑰 |
-| L03 | Git | 保存證據 | clone、branch、commit、push、PR | 獨立提交並說明差異 | [GitHub Skills](https://skills.github.com/) | Review |
-| L04 | 檔案系統 | 定位檔案 | ls、cd、find、cp、mv | 獨立搜尋及整理測試檔 | [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/) | FHS |
-| L05 | 管線 | 分析日誌 | grep、wc、重導向 | 獨立統計錯誤並輸出報告 | [Bash Manual](https://www.gnu.org/software/bash/manual/) | awk、sed |
-| L06 | 權限 | 管理存取 | useradd、chmod、chown | 重現並修復權限錯誤 | GNU Coreutils | sudo |
-| L07 | 服務 | 排查服務 | systemctl、journalctl | 重現、定位並修復服務故障 | [systemd](https://www.freedesktop.org/software/systemd/man/latest/) | 程序與資源 |
+[完整 540 小時任務與驗收](tasks/README.md) 是逐項規格。第一週自 [L01–L07](tasks/L.md) 開始，依序涵蓋 Ubuntu VM、SSH、Git、檔案系統、管線、權限與服務。先讀 [L01 紀錄](labs/L01-plan.md)，確認設備及既有能力後，一次做一個操作。每次人工驗收後更新 [進度](PROGRESS.md)。
 
-後續逐項細化至小時級；先驗收既有能力，通過即跳過。參考資料須在開始任務前核對精確章節及適用版本。
+每兩週對照[市場資料](job-market/README.md)和本人面試回饋，必要時調整練習順序。每 100 小時用已驗收作品檢視可投遞職缺。保留 ID 與預算，已會者驗收通過即可跳過。
