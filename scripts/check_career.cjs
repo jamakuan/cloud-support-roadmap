@@ -90,10 +90,16 @@ async function exercise(browser, width, height, mobile) {
   await page.click('#closeDrawer');
   const guides = await page.evaluate(() => window.DATA.career.tasks);
   assert.equal(guides.length, 35);
+  assert.equal(new Set(guides.flatMap(t => t.stepIds)).size, 144);
+  assert.equal(await text('#stepTotal'), '144');
   for (const task of guides) {
     await page.fill('#query', task.id);
     await page.click('[data-id="' + task.id + '"] button');
-    assert.deepEqual(await page.locator('#detail li').allTextContents(), task.steps);
+    assert.deepEqual(await page.locator('#detail li .stepText').allTextContents(), task.steps);
+    assert.deepEqual(await page.locator('#detail [data-step-id]').evaluateAll(
+      rows => rows.map(el => el.dataset.stepId)), task.stepIds);
+    assert.equal(await page.locator('#detail .stepDone').count(), task.steps.length);
+    assert.equal(await page.locator('#detail .stepMinutes').count(), task.steps.length);
     assert.ok((await text('#detail')).includes(task.question));
     assert.equal(await page.locator('#detail a').count(), task.refs.length);
     await layout();
@@ -104,6 +110,47 @@ async function exercise(browser, width, height, mobile) {
     assert.equal(await text('#results'), '1');
   }
   await page.fill('#query', '');
+  const legacy = JSON.parse(await read(careerKey));
+  delete legacy.progress.AI01.stepProgress;
+  const backup = data => ({name:'career.json', mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({version:1, path:'career', ...data}))});
+  await importFile(backup(legacy), '已儲存進度');
+  const first = '[data-step-id="AI01-01"]';
+  const second = '[data-step-id="AI01-02"]';
+  await page.click('[data-id="AI01"] button');
+  assert.equal(await page.inputValue('#minutes'), '90');
+  await page.check(first + ' .stepDone');
+  await page.fill(second + ' .stepMinutes', '999999');
+  assert.ok(await page.locator('#minutes').evaluate(el => el.validity.customError));
+  await page.fill(second + ' .stepMinutes', '30');
+  assert.ok(await page.locator('#minutes').evaluate(el => el.validity.valid));
+  await page.check(second + ' .stepDone');
+  await page.uncheck(second + ' .stepDone');
+  assert.equal(await text('#taskMinutes'), '120');
+  await page.click('#editor .primary');
+  await page.reload();
+  assert.equal(await text('#spent'), '2');
+  assert.equal(await text('#stepCount'), '1');
+  await page.click('[data-id="AI01"] button');
+  assert.equal(await page.inputValue('#minutes'), '90');
+  assert.ok(await page.isChecked(first + ' .stepDone'));
+  assert.ok(!await page.isChecked(second + ' .stepDone'));
+  assert.equal(await page.inputValue(second + ' .stepMinutes'), '30');
+  await page.click('#editor .primary');
+  assert.equal(await text('#spent'), '2');
+  await page.click('[data-id="AI02"] button');
+  for (const step of await page.locator('.stepDone').all()) await step.check();
+  await page.click('#editor .primary');
+  assert.equal(await text('#count'), '1');
+  assert.equal(await text('#stepCount'), String(1 + guides[1].steps.length));
+  for (const [id,done,minutes] of [['AI02-01',true,1],['AI01-01','yes',1],
+      ['AI01-01',true,-1],['AI01-01',false,1.5],['AI01-01',false,91]]) {
+    const before = await read(careerKey);
+    const bad = structuredClone(legacy);
+    bad.progress.AI01.stepProgress = {[id]:{done,minutes}};
+    await importFile(backup(bad), '備份格式錯誤，未變更進度');
+    assert.equal(await read(careerKey), before);
+  }
   const originalCareer = await read(careerKey);
   const careerFile = await exportFile();
   const wrongPath = '請切換到備份所屬路線再匯入';
@@ -117,7 +164,7 @@ async function exercise(browser, width, height, mobile) {
   assert.notEqual(await read(careerKey), originalCareer);
   await importFile(careerFile, '已儲存進度');
   assert.equal(await read(careerKey), originalCareer);
-  assert.equal(await text('#spent'), '1.5');
+  assert.equal(await text('#spent'), '2');
   assert.match(await text('#choices [aria-pressed=true]'), /^F · /);
   await page.click('nav a[href="#roadmap"]');
   await page.waitForSelector('[data-id="L01"]');

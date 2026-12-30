@@ -69,12 +69,24 @@ function notify(text){
  $('toast').hidden=false;
  timer=setTimeout(()=>$('toast').hidden=true,3200);
 }
+const validMinutes=value=>Number.isInteger(value)&&value>=0&&value<=999999;
+const stepMinutes=steps=>Object.values(steps||{}).reduce((sum,step)=>sum+step.minutes,0);
+const stepsDone=steps=>Object.values(steps||{}).filter(step=>step.done).length;
+function validateSteps(steps,task,minutes){
+ if(!task.stepIds||!steps||typeof steps!=='object'||Array.isArray(steps))throw Error();
+ for(const [id,entry] of Object.entries(steps)){
+  if(!task.stepIds.includes(id)||!entry||typeof entry.done!=='boolean'||
+     !validMinutes(entry.minutes)||Object.keys(entry).length!==2)throw Error();
+ }
+ if(stepMinutes(steps)>minutes)throw Error();
+}
 function validate(obj,path){
  if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();
  for(const [id,v] of Object.entries(obj)){
   if(path===paths.career && v.estimate!==undefined &&
      (!Number.isFinite(v.estimate)||v.estimate<0||v.estimate>9999||Number(v.estimate.toFixed(2))!==v.estimate))throw Error();
-  if(!path.map.has(id)||!states.includes(v.state)||!Number.isInteger(v.minutes)||v.minutes<0||v.minutes>999999||typeof v.note!=='string'||v.note.length>5000||(v.state==='通過'&&!v.note.trim()))throw Error();
+  if(!path.map.has(id)||!states.includes(v.state)||!validMinutes(v.minutes)||typeof v.note!=='string'||v.note.length>5000||(v.state==='通過'&&!v.note.trim()))throw Error();
+  if(v.stepProgress!==undefined)validateSteps(v.stepProgress,path.map.get(id),v.minutes);
  }
  return obj;
 }
@@ -111,7 +123,8 @@ function selectPath(path){
  if(active===path)return;
  active=path;
  ({tasks,stages,map:taskMap,progress}=active);
- $('projectPanel').hidden=!isCareer();
+ $('projectPanel').hidden=$('stepSummary').hidden=$('timeSummary').hidden=!isCareer();
+ $('minutesLabel').textContent=isCareer()?'其他分鐘':'實際分鐘';
  $('pathTitle').textContent=active.title;
  $('total').textContent=$('bar').max=tasks.length;
  $('estimateLabel').hidden=$('estimate').disabled=!isCareer();
@@ -125,6 +138,9 @@ for(const project of projects){
 }
 function renderProject(){
  const project=active.project;
+ $('stepCount').textContent=tasks.reduce((n,t)=>n+stepsDone(progress[t.id]?.stepProgress),0);
+ $('stepTotal').textContent=tasks.reduce((n,t)=>n+t.stepIds.length,0);
+ $('stepsSpent').textContent=tasks.reduce((n,t)=>n+stepMinutes(progress[t.id]?.stepProgress),0);
  const estimate=tasks.reduce((sum,t)=>sum+(progress[t.id]?.estimate??t.hours),0);
  $('estimates').textContent='共通任務預估合計 '+Number(estimate.toFixed(2))+' 小時 · 在各任務調整預估，通過前請親自驗收並留下證據。';
  [...$('choices').children].forEach((el,i)=>el.setAttribute('aria-pressed',projects[i]===project));
@@ -155,14 +171,16 @@ function render(){
 function renderRows(){
  const q=$('query').value.trim().toLowerCase(),status=$('status').value;
  const list=tasks.filter(t=>(stage==='all'||stage===t.stage)&&(!status||statusOf(t)===status)&&
-  (!q||[t.id,t.topic,t.goal,t.action,t.proof,...(t.steps||[]),t.question,stages.find(s=>s.id===t.stage).name].join(' ').toLowerCase().includes(q)));
+  (!q||[t.id,t.topic,t.goal,t.action,t.proof,...(t.steps||[]),...(t.stepIds||[]),t.question,stages.find(s=>s.id===t.stage).name].join(' ').toLowerCase().includes(q)));
  const pages=Math.max(1,Math.ceil(list.length/pageSize));
  page=Math.min(page,pages);
  const start=(page-1)*pageSize;
  $('results').textContent=list.length;
  $('empty').hidden=!!list.length;
  $('rows').innerHTML=list.slice(start,start+pageSize).map(t=>
-  '<tr data-id="'+t.id+'"><td>'+t.id+'</td><td><button>'+esc(t.topic)+'</button></td><td title="'+esc(t.action)+'">'+esc(t.action)+'</td><td><span class="badge b'+states.indexOf(statusOf(t))+'">'+statusOf(t)+'</span></td><td>'+icon('right')+'</td></tr>').join('');
+  '<tr data-id="'+t.id+'"><td>'+t.id+'</td><td><button>'+esc(t.topic)+'</button>'+
+  (isCareer()?'<small class="rowSteps">'+stepsDone(progress[t.id]?.stepProgress)+' / '+t.stepIds.length+' 步 · '+(progress[t.id]?.minutes??0)+' 分鐘</small>':'')+
+  '</td><td title="'+esc(t.action)+'">'+esc(t.action)+'</td><td><span class="badge b'+states.indexOf(statusOf(t))+'">'+statusOf(t)+'</span></td><td>'+icon('right')+'</td></tr>').join('');
  $('pager').hidden=!list.length;
  $('pager').innerHTML='<span>'+(start+1)+'–'+Math.min(start+pageSize,list.length)+' / '+list.length+' 項</span><button aria-label="上一頁" '+(page===1?'disabled':'')+'>'+icon('left')+'</button>'+page+' / '+pages+'<button aria-label="下一頁" '+(page===pages?'disabled':'')+'>'+icon('right')+'</button>';
 }
@@ -180,6 +198,41 @@ $('pager').onclick=e=>{
  document.querySelector('.listing').scrollIntoView();
 };
 $('rows').onclick=e=>openTask(taskMap.get(e.target.closest('tr').dataset.id));
+function stepEditor(task){
+ const saved=progress[task.id]?.stepProgress;
+ const rows=task.stepIds.map((id,index)=>{
+  const step=saved?.[id];
+  return '<li data-step-id="'+esc(id)+'">'+
+   '<label class="stepAction"><input type="checkbox" class="stepDone" '+(step?.done?'checked':'')+'>'+
+   '<span><strong>'+esc(id)+'</strong><span class="stepText">'+esc(task.steps[index])+'</span></span></label>'+
+   '<label class="stepTime"><input class="stepMinutes" type="number" aria-label="'+esc(id)+' 實際分鐘" '+
+   'min="0" max="999999" step="1" inputmode="numeric" required value="'+(step?.minutes??0)+'">分鐘</label></li>';
+ });
+ return '<h3>操作步驟 <span id="taskStepCount"></span> / '+rows.length+'</h3>'+
+  '<p class="stepHint">可先記時間，完成後再勾選。儲存進度後生效，任務通過仍需人工驗收。</p>'+
+  '<ol class="stepList">'+rows.join('')+'</ol>';
+}
+function readSteps(){
+ const steps={};
+ for(const row of $('detail').querySelectorAll('[data-step-id]')){
+  const done=row.querySelector('.stepDone').checked;
+  const minutes=Number(row.querySelector('.stepMinutes').value);
+  if(done||minutes)steps[row.dataset.stepId]={done,minutes};
+ }
+ return steps;
+}
+function updateTime(){
+ $('minutes').setCustomValidity('');
+ if(!isCareer())return;
+ const steps=readSteps();
+ const subtotal=stepMinutes(steps);
+ const total=subtotal+Number($('minutes').value);
+ $('taskStepCount').textContent=stepsDone(steps);
+ $('stepMinutesTotal').textContent=subtotal;
+ $('taskMinutes').textContent=total;
+ if(total>999999)$('minutes').setCustomValidity('本任務的步驟與其他分鐘合計不可超過 999999 分鐘');
+}
+$('detail').oninput=$('minutes').oninput=updateTime;
 function openTask(t){
  current=t.id;
  const index=stages.findIndex(s=>s.id===t.stage);
@@ -188,13 +241,15 @@ function openTask(t){
  $('estimate').required=isCareer();
  $('taskName').textContent=t.topic;
  $('detail').innerHTML='<h3>學習目標</h3>'+esc(t.goal)+'<h3>最低實作</h3>'+esc(t.action)+
- (isCareer()?'<h3>操作步驟</h3><ol>'+t.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'+
+ (isCareer()?stepEditor(t)+
  '<h3>'+esc(active.project.name)+' · 階段練習</h3>'+esc(active.project.prompts[index]):'')+
  '<h3>驗收標準</h3>'+esc(t.proof)+
  (isCareer()?'<h3>獨立驗收題</h3>'+esc(t.question):'')+'<h3>核心參考</h3>'+
  t.refs.map(r=>'<a target="_blank" rel="noopener" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>').join('')+'<h3>延伸閱讀</h3>'+esc(t.reading);
  $('state').value=statusOf(t);
- $('minutes').value=progress[t.id]?.minutes??0;
+ // v1 stores the task total, including every recorded step exactly once.
+ $('minutes').value=(progress[t.id]?.minutes??0)-stepMinutes(progress[t.id]?.stepProgress);
+ updateTime();
  $('note').value=progress[t.id]?.note||'';
  $('drawer').showModal();
  $('drawer').scrollTop=0;
@@ -202,7 +257,13 @@ function openTask(t){
 $('editor').onsubmit=e=>{
  e.preventDefault();
  const item={state:$('state').value,minutes:Number($('minutes').value),note:$('note').value.trim()};
- if(isCareer())item.estimate=Number($('estimate').value);
+ if(isCareer()){
+  item.estimate=Number($('estimate').value);
+  const steps=readSteps();
+  if(Object.keys(steps).length)item.stepProgress=steps;
+  item.minutes+=stepMinutes(steps);
+  if(!validMinutes(item.minutes)){updateTime();$('minutes').reportValidity();return}
+ }
  if(item.state==='通過'&&!item.note){$('note').setCustomValidity('請留下人工驗收證據');$('note').reportValidity();return}
  if(persist({...progress,[current]:item}))$('drawer').close();
 };
