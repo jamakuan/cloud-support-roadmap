@@ -1,29 +1,45 @@
-py|Python 3 Tutorial · Data Structures|https://docs.python.org/3/tutorial/datastructures.html
-io|Python 3 Tutorial · Reading and Writing Files|https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files
-git|Pro Git 2e · Recording Changes to the Repository|https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository
-api|FastAPI Tutorial · Request Body|https://fastapi.tiangolo.com/tutorial/body/
-err|FastAPI Tutorial · Handling Errors|https://fastapi.tiangolo.com/tutorial/handling-errors/
-sql|PostgreSQL 17 · Constraints|https://www.postgresql.org/docs/17/ddl-constraints.html
-join|PostgreSQL 17 · Joins Between Tables|https://www.postgresql.org/docs/17/tutorial-join.html
-txn|PostgreSQL 17 · Transactions|https://www.postgresql.org/docs/17/tutorial-transactions.html
-plan|PostgreSQL 17 · Using EXPLAIN|https://www.postgresql.org/docs/17/using-explain.html
-auth|FastAPI Tutorial · OAuth2 with Password and JWT|https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/
-ui|React Learn · Managing State|https://react.dev/learn/managing-state
-ts|React Learn · Using TypeScript|https://react.dev/learn/typescript
-llm|Hugging Face Transformers · Chat templates|https://huggingface.co/docs/transformers/chat_templating
-vec|pgvector README · Querying|https://github.com/pgvector/pgvector#querying
-hybrid|pgvector README · Hybrid Search|https://github.com/pgvector/pgvector#hybrid-search
-eval|scikit-learn · Precision and recall|https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics
-queue|Celery stable · Tasks|https://docs.celeryq.dev/en/stable/userguide/tasks.html
-lock|PostgreSQL 17 · Explicit Locking|https://www.postgresql.org/docs/17/explicit-locking.html
-cache|Redis · EXPIRE|https://redis.io/docs/latest/commands/expire/
-test|pytest stable · How to parametrize fixtures and test functions|https://docs.pytest.org/en/stable/how-to/parametrize.html
-mock|pytest stable · Monkeypatching|https://docs.pytest.org/en/stable/how-to/monkeypatch.html
-ci|GitHub Actions · Building and testing Python|https://docs.github.com/en/actions/tutorials/build-and-test-code/python
-docker|Docker Compose · Quickstart|https://docs.docker.com/compose/gettingstarted/
-backup|PostgreSQL 17 · SQL Dump|https://www.postgresql.org/docs/17/backup-dump.html
-readme|GitHub Docs · About READMEs|https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
-jobs|104 高雄後端職缺 · 核對工作內容與年資|https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016
-middleware|FastAPI Tutorial · Middleware|https://fastapi.tiangolo.com/tutorial/middleware/
-stream|Transformers · Utilities for generation · Streamers|https://huggingface.co/docs/transformers/internal/generation_utils#streamers
-https|Nginx · Configuring HTTPS servers|https://nginx.org/en/docs/http/configuring_https_servers.html
+py|Python 3 Tutorial · Data Structures · §5.5 Dictionaries，依 ID 查找紀錄|https://docs.python.org/3/tutorial/datastructures.html
+io|Python 3 Tutorial · Reading and Writing Files · §7.2.2 json，序列化與讀回|https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files
+git|Pro Git 2e · Recording Changes to the Repository · Staging Modified Files，核對暫存區|https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository
+api|FastAPI Tutorial · Request Body · Create your data model，定義欄位|https://fastapi.tiangolo.com/tutorial/body/
+err|FastAPI Tutorial · Handling Errors · Use HTTPException，回傳錯誤|https://fastapi.tiangolo.com/tutorial/handling-errors/
+sql|PostgreSQL 17 · Constraints · §5.5，限制重複值及外鍵|https://www.postgresql.org/docs/17/ddl-constraints.html
+join|PostgreSQL 17 · Joins Between Tables · §2.6，保留無事件的列|https://www.postgresql.org/docs/17/tutorial-join.html
+txn|PostgreSQL 17 · Transactions · §3.4，確認交易與回滾|https://www.postgresql.org/docs/17/tutorial-transactions.html
+plan|PostgreSQL 17 · Using EXPLAIN · §14.1.2 EXPLAIN ANALYZE，量測查詢|https://www.postgresql.org/docs/17/using-explain.html
+auth|FastAPI Tutorial · OAuth2 with Password and JWT · Password hashing 與 About JWT，保護登入|https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/
+ui|React Learn · Managing State · Choosing the state structure，安排跨畫面資料|https://react.dev/learn/managing-state
+ts|React Learn · Using TypeScript · TypeScript with React Components，定義 props|https://react.dev/learn/typescript
+llm|Hugging Face Transformers · Chat templates · Using apply_chat_template，組合訊息|https://huggingface.co/docs/transformers/chat_templating
+vec|pgvector README · Querying · Querying，查最近鄰向量|https://github.com/pgvector/pgvector#querying
+hybrid|pgvector README · Hybrid Search · Hybrid Search，結合全文與向量查詢|https://github.com/pgvector/pgvector#hybrid-search
+eval|scikit-learn · Precision and recall · §3.4.4.9，核對 precision 與 recall 分母|https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics
+queue|Celery stable · Tasks · Retrying，設定失敗重試|https://docs.celeryq.dev/en/stable/userguide/tasks.html
+lock|PostgreSQL 17 · Explicit Locking · §13.3.2 Row-Level Locks，保護名額|https://www.postgresql.org/docs/17/explicit-locking.html
+cache|Redis · EXPIRE · EXPIRE 指令，用 TTL 限制快取期限|https://redis.io/docs/latest/commands/expire/
+test|pytest stable · How to parametrize fixtures and test functions · @pytest.mark.parametrize，覆蓋多組案例|https://docs.pytest.org/en/stable/how-to/parametrize.html
+mock|pytest stable · Monkeypatching · Monkeypatching functions，替換外部服務|https://docs.pytest.org/en/stable/how-to/monkeypatch.html
+ci|GitHub Actions · Building and testing Python · Using a Python workflow template，建立工作流程|https://docs.github.com/en/actions/tutorials/build-and-test-code/python
+docker|Docker Compose · Quickstart · Step 2，定義並啟動服務|https://docs.docker.com/compose/gettingstarted/
+backup|PostgreSQL 17 · SQL Dump · §25.1.1 Restoring the Dump，還原空庫|https://www.postgresql.org/docs/17/backup-dump.html
+readme|GitHub Docs · About READMEs · About READMEs，交代使用與啟動步驟|https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+jobs|104 高雄後端職缺 · 核對工作內容與年資 · 動態職缺樣本，記下查詢日期與單筆網址|https://www.104.com.tw/jobs/search/?area=6001016000&jobcat=2007001016
+middleware|FastAPI Tutorial · Middleware · Before and after the response，記錄耗時|https://fastapi.tiangolo.com/tutorial/middleware/
+stream|Transformers · Utilities for generation · Streamers · TextIteratorStreamer，分段取得輸出|https://huggingface.co/docs/transformers/internal/generation_utils#streamers
+https|Nginx · Configuring HTTPS servers · SSL certificate chains，檢查憑證鏈|https://nginx.org/en/docs/http/configuring_https_servers.html
+venv|Python 3 · venv · Creating virtual environments，隔離套件|https://docs.python.org/3/library/venv.html
+migration|Alembic · Tutorial · Creating an Environment，建立遷移目錄|https://alembic.sqlalchemy.org/en/latest/tutorial.html
+query|TanStack Query v5 · Query Invalidation · Query Matching with invalidateQueries，指定失效範圍|https://tanstack.com/query/v5/docs/framework/react/guides/query-invalidation
+validation|Pydantic · Models · Basic model usage，驗證模型輸出|https://docs.pydantic.dev/latest/concepts/models/
+tool|Transformers · Tool use · Passing tools 與 JSON schemas，定義參數|https://huggingface.co/docs/transformers/chat_extras
+profile|GitHub Docs · Profile README · Adding a profile README，展示作品|https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme
+deps|FastAPI · Dependencies · Import Depends，注入授權檢查|https://fastapi.tiangolo.com/tutorial/dependencies/
+async|FastAPI · Concurrency and async / await · Asynchronous Code，辨識阻塞等待|https://fastapi.tiangolo.com/async/
+group|PostgreSQL 17 · Table Expressions · §7.2.3 GROUP BY，分組計數|https://www.postgresql.org/docs/17/queries-table-expressions.html
+fasttest|FastAPI · Testing · Using TestClient，呼叫測試 API|https://fastapi.tiangolo.com/tutorial/testing/
+timeout|HTTPX · Timeouts · Fine tuning the configuration，設定讀取逾時|https://www.python-httpx.org/advanced/timeouts/
+forms|React · input · Props 與 Usage，控制輸入欄位|https://react.dev/reference/react-dom/components/input
+pdf|pypdf 7.4.2 · Extract Text from a PDF，逐頁擷取與辨識限制|https://pypdf.readthedocs.io/en/stable/user/extract-text.html
+orm|SQLAlchemy 2.0 · Summary of Relationship Loading Styles，比對關聯載入查詢數|https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html
+restore|PostgreSQL 17 · pg_restore Options，自訂封存格式與錯誤處理|https://www.postgresql.org/docs/17/app-pgrestore.html
+twjobs|勞動部台灣就業通 · 找工作，選高雄市交叉比對職缺|https://job.taiwanjobs.gov.tw/internet/index/

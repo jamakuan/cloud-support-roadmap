@@ -84,8 +84,14 @@ def market():
 
 def career():
     records = roadmap['records']
-    sources = {key: checked(label=f'{label}（細部段落與適用版本待查）', url=url)
+    sources = {key: checked(label=label, url=url)
                for key, label, url in records(TASKS / 'career-sources.txt', 3)}
+    guides = {}
+    for key, instructions, question in records(TASKS / 'career-steps.txt', 3):
+        steps = [part.strip() for part in instructions.split('；')]
+        if key in guides or len(steps) < 3 or not all(steps) or '？' not in question:
+            raise ValueError(f'請核對求職步驟、驗收題與重複 ID {key}')
+        guides[key] = dict(steps=steps, question=question)
     stages, tasks, seen = {}, [], set()
     for key, group, hours, topic, goal, action, proof, refs, reading in records(
             TASKS / 'career.txt', 9):
@@ -97,7 +103,11 @@ def career():
         seen.add(key)
         task = checked(id=key, stage=stage, topic=topic, goal=goal, action=action,
                        proof=proof, reading=reading + '（待查）')
-        tasks.append(dict(**task, hours=int(hours), refs=[sources[k] for k in refs.split(',')]))
+        if key not in guides:
+            raise ValueError(f'缺少求職任務步驟 {key}')
+        tasks.append(dict(**task, **guides[key], hours=int(hours), refs=[sources[k] for k in refs.split(',')]))
+    if seen != guides.keys():
+        raise ValueError(f'多餘的求職任務步驟 {sorted(guides.keys() - seen)}')
     if list(stages) != [f'S{i:02}' for i in range(1, 11)]:
         raise ValueError('請核對求職路線十階段的順序')
     return dict(stages=[dict(id=k, name=v) for k, v in stages.items()], tasks=tasks)

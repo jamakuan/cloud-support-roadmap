@@ -88,6 +88,22 @@ async function exercise(browser, width, height, mobile) {
   for (const [id, value] of Object.entries({estimate:'1.25', minutes:'90', state:'通過', note:'QA evidence'}))
     assert.equal(await page.inputValue('#' + id), value);
   await page.click('#closeDrawer');
+  const guides = await page.evaluate(() => window.DATA.career.tasks);
+  assert.equal(guides.length, 35);
+  for (const task of guides) {
+    await page.fill('#query', task.id);
+    await page.click('[data-id="' + task.id + '"] button');
+    assert.deepEqual(await page.locator('#detail li').allTextContents(), task.steps);
+    assert.ok((await text('#detail')).includes(task.question));
+    assert.equal(await page.locator('#detail a').count(), task.refs.length);
+    await layout();
+    await page.click('#closeDrawer');
+  }
+  for (const term of [guides[0].steps[0], guides[0].question]) {
+    await page.fill('#query', term);
+    assert.equal(await text('#results'), '1');
+  }
+  await page.fill('#query', '');
   const originalCareer = await read(careerKey);
   const careerFile = await exportFile();
   const wrongPath = '請切換到備份所屬路線再匯入';

@@ -4,7 +4,7 @@
 
 ## 2026-12-30 · AI 求職分頁
 
-新增 AI01–AI35。維護 [任務資料](tasks/career.txt) 時依序填 ID、階段編號與名稱、預估小時、主題、目標、最低實作、驗收、來源鍵與延伸用途，以直線分隔。保留 ID，新增來源對照見 [career-sources](tasks/career-sources.txt)。本次核對核心連結頁名，細部段落、版本適用性及延伸閱讀仍待查。修改後依 README 重新產生資料。階段順序對應 docs/projects.js 每題十個練習。
+新增 AI01–AI35。維護 [任務資料](tasks/career.txt) 時依序填 ID、階段編號與名稱、預估小時、主題、目標、最低實作、驗收、來源鍵與延伸用途，以直線分隔。保留 ID，新增來源對照見 [career-sources](tasks/career-sources.txt)。[逐步練習與驗收題](tasks/career-steps.txt)每列填相同 ID、以全形分號分隔的操作、獨立驗收題。2026-12-30 核對核心來源的章節或指令與用途，未固定版號的官方文件以當日線上版為準。104 為動態職缺樣本，延伸閱讀另標待查。修改後依 README 重新產生資料。階段順序對應 docs/projects.js 每題十個練習。
 
 靜態網站以 cloudpath-career-v1 保存本機進度。後端同步留待後續設計。這次沒有替學習者登記時數或通過任務。
 
