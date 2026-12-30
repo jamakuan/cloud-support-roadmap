@@ -29,3 +29,23 @@
 進度與筆記只存於瀏覽器，可從「進度管理」匯出及匯入 JSON。正式驗收仍記在 PROGRESS 與 labs。請勿把個人備份放入 docs。
 
 更新任務或市場資料後執行 `python3 scripts/build_web.py`，再以 `python3 scripts/build_web.py --check` 驗證。預覽可用 `python3 -m http.server 8192 --directory docs`。
+
+### 重跑 AI 求職瀏覽器檢查（#41）
+
+使用 Node.js 22、已安裝的 Chromium 與繁中文字型。在 repo 根目錄先啟動本機預覽：
+
+```sh
+python3 -m http.server 8192 --bind 127.0.0.1 --directory docs
+```
+
+在另一個終端機從相同目錄執行下列指令，將 `CHROMIUM_PATH` 改成瀏覽器執行檔的絕對路徑。如預覽改用其他連接埠，請同步設定 `CLOUDPATH_PORT`。
+
+```sh
+qa_dir=$(mktemp -d)
+npm install --prefix "$qa_dir" playwright-core@1.66.1
+NODE_PATH="$qa_dir/node_modules" CHROMIUM_PATH=/usr/bin/chromium node scripts/check_career.cjs
+```
+
+腳本以獨立瀏覽器環境檢查兩種尺寸，逐一選取六個作品並比對摘要和階段練習，驗證空白證據無法通過、編輯後重整保留資料、下載及還原 JSON、雙向拒絕跨路線備份，並量測頁面、主面板與任務抽屜的水平溢出。測試資料只存在暫時環境。
+
+2026-12-30 本機 Chromium 156.0.8078.47 實測。首次在 390 px 寬度發現主視覺裝飾超出容器 11 px，移除負偏移後桌機 1440×900、手機模擬 390×844 均通過。此結果僅涵蓋本機靜態站與上述瀏覽器。
