@@ -38,7 +38,7 @@
 
 進度與筆記只存於瀏覽器，可從「進度管理」匯出及匯入 JSON。正式驗收仍記在 PROGRESS 與 labs。請勿把個人備份放入 docs。
 
-更新任務或市場資料後執行 `python3 scripts/build_web.py`，再以 `python3 scripts/build_web.py --check` 驗證。預覽可用 `python3 -m http.server 8192 --directory docs`。
+更新任務、市場資料、JavaScript 或 CSS 後執行 `python3 scripts/build_web.py`，將產生的資料與 index.html 資源版本一併提交，再以 `python3 scripts/build_web.py --check` 驗證。預覽可用 `python3 -m http.server 8192 --directory docs`。
 
 ### 重跑 AI 求職瀏覽器檢查（#41）
 

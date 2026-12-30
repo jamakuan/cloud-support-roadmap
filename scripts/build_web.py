@@ -1,5 +1,6 @@
 """Generate the static dashboard dataset from the roadmap and dated market tables."""
 import argparse
+import hashlib
 import json
 import re
 import runpy
@@ -127,12 +128,25 @@ def main():
     jobs, cases = market()
     data = dict(stages=stages, tasks=tasks, jobs=jobs, cases=cases, career=career())
     content = 'window.DATA=' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
-    if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf8') != content:
-            raise SystemExit('請執行 python3 scripts/build_web.py 更新 docs/data.js')
-    else:
-        OUTPUT.parent.mkdir(exist_ok=True)
-        OUTPUT.write_text(content, encoding='utf8')
+    index = OUTPUT.with_name('index.html')
+    html = index.read_text(encoding='utf8')
+
+    # Keep old Pages cache entries from mixing scripts and data across releases.
+    updated = html
+    for name in ('app.js', 'data.js', 'market.js', 'projects.js', 'style.css', 'market.css'):
+        source = content if name == OUTPUT.name else index.with_name(name).read_text(encoding='utf8')
+        digest = hashlib.sha256(source.encode('utf8')).hexdigest()[:16]
+        attr = 'src' if name.endswith('.js') else 'href'
+        pattern = rf'(?<=\s){attr}="(?:[.]/)?{re.escape(name)}(?:[?][^"]*)?"'
+        updated, count = re.subn(pattern, f'{attr}="{name}?v={digest}"', updated)
+        if count != 1:
+            raise ValueError(f'index.html 必須引用一次 {name}，找到 {count} 次')
+    for path, expected in [(OUTPUT, content), (index, updated)]:
+        if path.exists() and path.read_text(encoding='utf8') == expected:
+            continue
+        if args.check:
+            raise SystemExit(f'請執行 python3 scripts/build_web.py 更新 docs/{path.name}')
+        path.write_text(expected, encoding='utf8')
     print({key: len(value) for key, value in data.items() if key != 'career'},
           'career tasks:', len(data['career']['tasks']))
 
